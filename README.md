@@ -13,6 +13,8 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - saludando, alegre, guiño, pensando, sorprendido, enamorado, festivo, viajero y señalando.
 - `piezas/`: lo terminado para publicar.
   - `menu.png`: menú de historia, 1080 × 1920.
+  - `estado-menu.png`: el mismo menú, acomodado para que el texto del estado de WhatsApp no tape los precios.
+  - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música.
 - `produccion/`: lo necesario para regenerar las piezas.
 
@@ -46,6 +48,14 @@ node shotm.js
 ```
 
 Genera `menu.png`. Los textos y precios se editan en `menu.html`.
+
+### Estados de WhatsApp
+
+```sh
+node shot-estados.js
+```
+
+Genera los estados en `piezas/` a partir de `estado-menu.html` y `estado-cierre-nochebuena.html`. Si cambia un precio en `menu.html`, cambialo también en `estado-menu.html`.
 
 ### Reel
 
