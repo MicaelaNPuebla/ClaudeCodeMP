@@ -1,3 +1,10 @@
+import sys
+# Uso: python3 gen_reel.py [anio-nuevo]. Sin argumento, arma la versión de Nochebuena.
+ANIO_NUEVO='anio-nuevo' in sys.argv
+ARRIBA='Tortas de miga para Año Nuevo' if ANIO_NUEVO else 'Tortas de miga para Navidad y Año Nuevo'
+PREGUNTA='¿A dónde viajás este Año Nuevo?' if ANIO_NUEVO else '¿A dónde viajás esta Navidad?'
+CIERRE='el 29/12' if ANIO_NUEVO else 'el 22/12'
+ENTREGA='Tortas de miga para Año Nuevo<br>Entrega 31/12' if ANIO_NUEVO else 'Tortas de miga para Nochebuena y Año Nuevo'
 countries=[('ar','Argentina','Jamón, queso, huevo, tomate, lechuga y mayonesa','30.000','40.000','bo',150),
 ('ve','Venezuela','Estilo reina pepiada: pollo, palta y mayonesa, con un toque de salsa tártara','28.000','36.500','cr',150),
 ('us','Estados Unidos','Bacon, pollo BBQ, tomate, lechuga y salsa cheddar','34.000','45.500','bo',112),
@@ -57,7 +64,7 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <section style="background:var(--bo)">
 <svg viewBox="0 0 1080 1920" class="full"><path id="r1" d="M-40 420 Q540 180 1120 400" fill="none" stroke="var(--kr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 30" pathLength="1000" style="{a('draw',1.4,.1,'ease-out')}"/></svg>
 <svg class="pjx" width="90" height="90" viewBox="0 0 24 24" style="left:0;top:0;offset-path:path('M-40 420 Q540 180 1120 400');offset-rotate:auto;{a('fly',1.5,.1,'ease-out')}"><path d="M2 12 L22 12 M14 12 L9 4 L11 4 L18 12 L11 20 L9 20 Z M2 12 L4 8 L5 8 L5 16 L4 16 Z" fill="var(--kr)" stroke="var(--kr)" stroke-width="1.5" stroke-linejoin="round"/></svg>
-<div class="c kick" style="top:560px;{a('up',.6,.4)}">Tortas de miga para Navidad y Año Nuevo</div>
+<div class="c kick" style="top:560px;{a('up',.6,.4)}">{ARRIBA}</div>
 <img src="logo-centrado.png" style="position:absolute;left:60px;width:960px;top:640px;{a('pop',.8,.7)}">
 <div class="c" style="top:1130px;font:400 60px/1.2 Shrikhand;color:var(--cr);padding:0 80px;{a('up',.6,1.4)}">Un viaje de sabores<br>en cada porción</div>
 <img src="../personaje/personaje-saludando.png" style="position:absolute;left:330px;top:1330px;height:440px;{a('rise',.7,1.9)}">
@@ -66,7 +73,7 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <section style="background:var(--cr);color:var(--bo);{a('wipe',.55,3.3,'cubic-bezier(.7,0,.3,1)')}">
 <div class="c" style="top:420px;font:400 64px Bebas Neue;letter-spacing:.14em;color:var(--ca);{a('up',.5,3.6)}">Pasaporte de sabores</div>
 <div class="c" style="top:520px;font:400 150px/1 'Titan One';color:var(--bo);{a('pop',.6,3.75)}">4 destinos</div>
-<div class="c" style="top:700px;font:400 60px Shrikhand;color:var(--vi);{a('up',.5,4.0)}">¿A dónde viajás esta Navidad?</div>
+<div class="c" style="top:700px;font:400 60px Shrikhand;color:var(--vi);{a('up',.5,4.0)}">{PREGUNTA}</div>
 <img src="../personaje/personaje-viajero.png" style="position:absolute;left:250px;top:880px;height:620px;{a('walk',.9,3.8)}">
 </section>
 {scenes}
@@ -85,8 +92,8 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <!-- end -->
 <section style="background:var(--bo);color:var(--cr);{a('wipe',.55,te,'cubic-bezier(.7,0,.3,1)')}">
 <img src="logo-centrado.png" style="position:absolute;left:90px;width:900px;top:240px;{a('pop',.7,te+.3)}">
-<div class="c" style="top:680px;font:400 112px/1.05 'Titan One';{a('up',.6,te+.6)}">Pedidos hasta<br>el 22/12</div>
-<div class="c" style="top:950px;font:500 46px/1.35 'DM Sans';padding:0 100px;{a('up',.6,te+.85)}">Tortas de miga para Nochebuena y Año Nuevo</div>
+<div class="c" style="top:680px;font:400 112px/1.05 'Titan One';{a('up',.6,te+.6)}">Pedidos hasta<br>{CIERRE}</div>
+<div class="c" style="top:950px;font:500 46px/1.35 'DM Sans';padding:0 100px;{a('up',.6,te+.85)}">{ENTREGA}</div>
 <div class="c" style="top:1090px;{a('pop',.5,te+1.1)}"><span style="display:inline-block;font:400 60px 'Bebas Neue';letter-spacing:.1em;color:var(--bo);background:var(--kr);padding:14px 44px 6px;border-radius:999px;{a('pulse',1.2,te+1.6,'ease-in-out','infinite')}">Pedí la tuya por mensaje</span></div>
 <div class="c" style="top:1215px;font:400 44px Shrikhand;color:var(--kr);{a('up',.5,te+1.3)}">Cupos limitados</div>
 <img src="../personaje/personaje-guino.png" style="position:absolute;left:342px;top:1300px;height:400px;{a('rise',.6,te+1.4)}">
