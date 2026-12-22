@@ -16,6 +16,18 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música.
 - `produccion/`: lo necesario para regenerar las piezas.
 
+## Orden de los componentes (piezas verticales)
+
+Aprobado el 22/12 sobre `piezas/menu.png`. Las piezas nuevas siguen este orden, de arriba abajo:
+
+1. Línea de puntos con el avión, separada de los bordes.
+2. Logo "vuelta a la MIGA" grande, antes que cualquier texto.
+3. Subtítulo "Un viaje de sabores en cada porción".
+4. Bajada de ocasión (por ejemplo, "Tortas de miga para Navidad y Año Nuevo"), un poco separada del subtítulo.
+5. Tarjetas de sabor con los tres tamaños: Pequeña, Mediana y Grande.
+6. Monumentos y personaje viajero apoyados sobre la línea lisa del pie, sin línea de puntos abajo. Los monumentos van juntos al obelisco, con la misma separación entre ellos.
+7. Pie con las medidas y la Vuelta al mundo.
+
 ## Paleta
 
 | Nombre | Hex |
