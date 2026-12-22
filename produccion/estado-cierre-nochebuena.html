@@ -17,8 +17,10 @@ html,body{margin:0;padding:0;display:block;background:var(--bo)}
 .b{position:absolute;left:696px;right:0;top:48px;text-align:center}
 .b .n{font:400 176px/1 "Titan One";color:var(--bo);margin-top:14px}
 .b .t{font:400 44px/1.05 "Bebas Neue";letter-spacing:.06em;color:var(--vi);margin-top:6px}
-.ps{position:absolute;left:64px;top:1282px;width:620px}
-.ps .pais{font:400 66px/1.36 "Titan One";letter-spacing:.03em;width:max-content;padding:0 6px;filter:drop-shadow(2.5px 0 0 var(--cr)) drop-shadow(-2.5px 0 0 var(--cr)) drop-shadow(0 2.5px 0 var(--cr)) drop-shadow(0 -2.5px 0 var(--cr)) drop-shadow(3px 4px 0 var(--vi))}
+.cta{position:absolute;left:70px;top:1282px;font:400 70px/1.14 Shrikhand;color:var(--cr)}
+.pill{position:absolute;left:70px;top:1556px;height:96px;padding:0 38px;border-radius:48px;background:var(--kr);color:var(--vi);display:flex;align-items:center;gap:22px;font:400 56px/1 "Bebas Neue";letter-spacing:.06em}
+.m>svg.al{inset:auto;top:560px;width:180px}
+.b .l{font-size:37px;letter-spacing:.07em}
 .pj2{position:absolute;right:56px;top:1250px;height:440px}
 </style></head><body><div class="m">
 <svg viewBox="0 0 1080 1920" fill="none"><path d="M-20 150 Q540 90 975 142" stroke="var(--kr)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>
@@ -26,9 +28,14 @@ html,body{margin:0;padding:0;display:block;background:var(--bo)}
 <img class="logo" src="logo-centrado.png">
 <div class="c kick">Tortas de miga para Nochebuena</div>
 <div class="c tit">Último<br>llamado</div>
+<svg class="al" style="left:62px" viewBox="0 0 100 92"><path d="M50 8L92 82H8Z" fill="var(--kr)" stroke="var(--kr)" stroke-width="14" stroke-linejoin="round"/><path d="M50 13L87 79H13Z" fill="none" stroke="var(--bo)" stroke-width="4" stroke-linejoin="round"/><g transform="translate(50 56) rotate(-90) scale(1.75) translate(-12 -12)"><path d="M2 12 L22 12 M14 12 L9 4 L11 4 L18 12 L11 20 L9 20 Z M2 12 L4 8 L5 8 L5 16 L4 16 Z" fill="var(--bo)" stroke="var(--bo)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
+<svg class="al" style="right:62px" viewBox="0 0 100 92"><path d="M50 8L92 82H8Z" fill="var(--kr)" stroke="var(--kr)" stroke-width="14" stroke-linejoin="round"/><path d="M50 13L87 79H13Z" fill="none" stroke="var(--bo)" stroke-width="4" stroke-linejoin="round"/><g transform="translate(50 56) rotate(-90) scale(1.75) translate(-12 -12)"><path d="M2 12 L22 12 M14 12 L9 4 L11 4 L18 12 L11 20 L9 20 Z M2 12 L4 8 L5 8 L5 16 L4 16 Z" fill="var(--bo)" stroke="var(--bo)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
 <div class="tk"><div class="cut"></div>
 <div class="a"><div class="l">Pedidos hasta el</div><div class="d">martes</div><div class="f">22/12</div></div>
-<div class="b"><div class="l">Hago solo</div><div class="n">3</div><div class="t">tortas para<br>el 24/12</div></div></div>
-<div class="ps"><div class="pais pais-ar">Argentina</div><div class="pais pais-ve">Venezuela</div><div class="pais pais-us">Estados Unidos</div><div class="pais pais-br">Brasil</div></div>
+<div class="b"><div class="l" id="q">Solo quedan</div><div class="n" id="n">3</div><div class="t"><span id="u">cupos</span> para<br>el 24/12</div></div></div>
+<div class="cta">Elegí tu país<br>y reservá<br>tu torta</div>
+<div class="pill">Pedila en el link<svg width="40" height="46" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5V40M5 26L20 41L35 26"/></svg></div>
 <img class="pj2" src="../personaje/personaje-sorprendido.png">
-</div></body></html>
+</div><script>// ?cupos=2 o ?cupos=1 para actualizar los lugares que quedan
+const c=new URLSearchParams(location.search).get('cupos')||'3';document.getElementById('n').textContent=c;
+if(c==='1'){document.getElementById('q').textContent='Solo queda';document.getElementById('u').textContent='cupo'}</script></body></html>

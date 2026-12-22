@@ -14,7 +14,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
 - `piezas/`: lo terminado para publicar.
   - `menu.png`: menú de historia, 1080 × 1920.
   - `estado-menu.png`: el mismo menú, acomodado para que el texto del estado de WhatsApp no tape los precios.
-  - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12.
+  - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12, con 3 cupos. `-quedan-2` y `-queda-1` son para cuando se vayan ocupando.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música.
 - `produccion/`: lo necesario para regenerar las piezas.
 
