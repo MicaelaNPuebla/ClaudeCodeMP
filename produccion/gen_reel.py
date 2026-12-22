@@ -5,15 +5,17 @@ ARRIBA='Tortas de miga para Año Nuevo' if ANIO_NUEVO else 'Tortas de miga para 
 PREGUNTA='¿A dónde viajás este Año Nuevo?' if ANIO_NUEVO else '¿A dónde viajás esta Navidad?'
 CIERRE='el 29/12' if ANIO_NUEVO else 'el 22/12'
 ENTREGA='Tortas de miga para Año Nuevo<br>Entrega 31/12' if ANIO_NUEVO else 'Tortas de miga para Nochebuena y Año Nuevo'
-countries=[('ar','Argentina','Jamón, queso, huevo, tomate, lechuga y mayonesa','30.000','40.000','bo',150),
-('ve','Venezuela','Estilo reina pepiada: pollo, palta y mayonesa, con un toque de salsa tártara','28.000','36.500','cr',150),
-('us','Estados Unidos','Bacon, pollo BBQ, tomate, lechuga y salsa cheddar','34.000','45.500','bo',112),
-('br','Brasil','Pollo con queso crema, choclo y aceitunas, con papas pay','36.000','48.500','cr',170)]
+countries=[('ar','Argentina','Jamón, queso, huevo, tomate, lechuga y mayonesa','16.000','30.000','40.000','bo',150),
+('ve','Venezuela','Estilo reina pepiada: pollo, palta y mayonesa, con un toque de salsa tártara','14.500','28.000','36.500','cr',150),
+('us','Estados Unidos','Bacon, pollo BBQ, tomate, lechuga y salsa cheddar','17.500','34.000','45.500','bo',112),
+('br','Brasil','Pollo con queso crema, choclo y aceitunas, con papas pay','17.500','36.000','48.500','cr',170)]
 T0=5.4; D=2.6
 def a(name,dur,delay,ease='cubic-bezier(.2,.8,.2,1)',extra='both'):
     return f'animation:{name} {dur}s {ease} {delay:.2f}s {extra};'
+def precios(p,m,g,color):
+    return ''.join(f'<div><span style="color:{color}">{t}</span><b>${v}</b></div>' for t,v in (('Pequeña',p),('Mediana',m),('Grande',g)))
 scenes=''
-for i,(k,n,d,m,g,bg,fs) in enumerate(countries):
+for i,(k,n,d,p,m,g,bg,fs) in enumerate(countries):
     t=T0+i*D
     fg='var(--cr)' if bg=='bo' else 'var(--vi)'
     rt='var(--kr)' if bg=='bo' else 'var(--ca)'
@@ -25,7 +27,7 @@ for i,(k,n,d,m,g,bg,fs) in enumerate(countries):
 <div class="name pais pais-{k}" style="font-size:{fs}px;{a('up',.6,t+.3)}">{n}</div>
 <img class="torta" src="torta-{k}.png" style="{a('slideR',.7,t+.45)}">
 <div class="fill" style="{a('up',.6,t+.75)}">{d}</div>
-<div class="price" style="{a('up',.6,t+.95)}"><span style="color:{lab}">Mediana</span><b>${m}</b><span style="color:{lab}">Grande</span><b>${g}</b></div>
+<div class="price" style="{a('up',.6,t+.95)}">{precios(p,m,g,lab)}</div>
 </section>
 '''
 tb=T0+4*D   # bandeja
@@ -41,10 +43,10 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 .name{{position:absolute;left:30px;right:30px;top:520px;text-align:center;font-family:"Titan One";line-height:1.05;filter:drop-shadow(6px 6px 0 var(--vi))}}
 .torta{{position:absolute;left:90px;width:900px;top:720px}}
 .fill{{position:absolute;left:110px;right:110px;top:1230px;text-align:center;font:500 46px/1.3 "DM Sans"}}
-.price{{position:absolute;left:0;right:0;top:1450px;display:flex;justify-content:center;align-items:baseline;gap:18px}}
-.price span{{font:400 52px "Bebas Neue";letter-spacing:.06em}}
-.price b{{font:700 64px "Courier Prime";margin-right:40px}}
-.price b:last-child{{margin-right:0}}
+.price{{position:absolute;left:0;right:0;top:1430px;display:flex;justify-content:center;gap:52px}}
+.price div{{text-align:center}}
+.price span{{display:block;font:400 48px/1 "Bebas Neue";letter-spacing:.06em}}
+.price b{{display:block;font:700 62px/1.1 "Courier Prime"}}
 .pjx{{position:absolute}}
 @keyframes up{{from{{transform:translateY(90px);opacity:0}}to{{transform:none;opacity:1}}}}
 @keyframes pop{{0%{{transform:scale(.2);opacity:0}}70%{{transform:scale(1.08);opacity:1}}100%{{transform:scale(1)}}}}
@@ -80,14 +82,15 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <!-- bandeja -->
 <section style="background:var(--cr);color:var(--vi);{a('wipe',.55,tb,'cubic-bezier(.7,0,.3,1)')}">
 <div class="c" style="top:300px;font:400 56px Bebas Neue;letter-spacing:.14em;color:var(--ca);{a('up',.5,tb+.3)}">¿No te decidís?</div>
-<div class="c" style="top:380px;font:400 120px/1.02 'Titan One';color:var(--bo);{a('pop',.6,tb+.45)}">Bandeja<br>Vuelta al mundo</div>
-<div class="c" style="top:650px;font:500 46px 'DM Sans';{a('up',.5,tb+.7)}">Un sector de cada país</div>
+<div class="c" style="top:380px;font:400 120px/1.02 'Titan One';color:var(--bo);{a('pop',.6,tb+.45)}">Vuelta<br>al mundo</div>
+<div class="c" style="top:650px;font:500 46px 'DM Sans';{a('up',.5,tb+.7)}">Combiná países en una misma torta</div>
 <img src="torta-ar.png" style="position:absolute;left:60px;top:760px;width:470px;{a('pop',.5,tb+.8)}">
 <img src="torta-ve.png" style="position:absolute;left:550px;top:760px;width:470px;{a('pop',.5,tb+.9)}">
 <img src="torta-us.png" style="position:absolute;left:60px;top:1020px;width:470px;{a('pop',.5,tb+1.0)}">
 <img src="torta-br.png" style="position:absolute;left:550px;top:1020px;width:470px;{a('pop',.5,tb+1.1)}">
-<div class="price" style="top:1330px;{a('up',.6,tb+1.2)}"><span style="color:var(--ca)">Mediana</span><b>$32.000</b><span style="color:var(--ca)">Grande</span><b>$42.500</b></div>
-<img src="../personaje/personaje-festivo.png" style="position:absolute;left:380px;top:1440px;height:330px;{a('rise',.6,tb+1.4)}">
+<div class="price" style="top:1290px;{a('up',.6,tb+1.2)}">{precios('16.500','32.000','42.500','var(--ca)')}</div>
+<div class="c" style="top:1428px;font:500 38px 'DM Sans';{a('up',.6,tb+1.3)}">Pequeña: hasta 2 países · Mediana y grande: 2 o más</div>
+<img src="../personaje/personaje-festivo.png" style="position:absolute;left:387px;top:1500px;height:326px;{a('rise',.6,tb+1.4)}">
 </section>
 <!-- end -->
 <section style="background:var(--bo);color:var(--cr);{a('wipe',.55,te,'cubic-bezier(.7,0,.3,1)')}">

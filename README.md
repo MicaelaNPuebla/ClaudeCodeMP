@@ -13,7 +13,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - saludando, alegre, guiño, pensando, sorprendido, enamorado, festivo, viajero y señalando.
 - `piezas/`: lo terminado para publicar.
   - `menu.png`: menú de historia, 1080 × 1920.
-  - `estado-menu.png`: menú acomodado para que el texto del estado de WhatsApp no tape los precios. Todavía no tiene la pequeña ni el orden nuevo.
+  - `estado-menu.png`: menú acomodado para que el texto del estado de WhatsApp no tape los precios.
   - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12, con 3 cupos. `-quedan-2` y `-queda-1` son para cuando se vayan ocupando.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
   - `reel-anio-nuevo.mp4`: el mismo reel para la tanda del 31/12, con cierre el 29/12.
