@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><style>
+html,body{margin:0;padding:0;display:block;background:var(--bo)}
+.m{width:1080px;height:1920px;background:var(--bo);position:relative;overflow:hidden;font-family:"DM Sans",sans-serif;color:var(--cr)}
+.m>svg{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.logo{position:absolute;top:190px;left:50%;transform:translateX(-50%);width:520px}
+.kick{top:452px;font:400 48px "Bebas Neue";letter-spacing:.16em;color:var(--kr)}
+.tit{top:520px;font:400 124px/1 "Titan One";color:var(--cr)}
+.tk{position:absolute;left:70px;right:70px;top:815px;height:400px;background:var(--cr);color:var(--vi);border-radius:34px}
+.tk:before,.tk:after{content:"";position:absolute;left:644px;width:52px;height:52px;border-radius:50%;background:var(--bo)}
+.tk:before{top:-26px}.tk:after{bottom:-26px}
+.cut{position:absolute;left:668px;top:40px;bottom:40px;border-left:5px dashed var(--kr)}
+.l{font:400 40px/1 "Bebas Neue";letter-spacing:.1em;color:var(--ca)}
+.a{position:absolute;left:50px;top:48px}
+.a .d{font:400 82px/1 "Titan One";color:var(--bo);margin-top:14px}
+.a .f{font:400 176px/1 "Titan One";color:var(--bo);margin-top:4px}
+.b{position:absolute;left:696px;right:0;top:48px;text-align:center}
+.b .n{font:400 176px/1 "Titan One";color:var(--bo);margin-top:14px}
+.b .t{font:400 44px/1.05 "Bebas Neue";letter-spacing:.06em;color:var(--vi);margin-top:6px}
+.pill{position:absolute;left:70px;top:1410px;height:116px;padding:0 36px;border-radius:62px;background:var(--kr);color:var(--vi);display:flex;align-items:center;gap:22px;font:400 64px/1 "Bebas Neue";letter-spacing:.06em}
+.al{position:absolute;top:534px;width:222px}
+.b .l{font-size:37px;letter-spacing:.07em}
+.pj2{position:absolute;right:56px;top:1250px;height:440px}
+</style></head><body><div class="m">
+<svg viewBox="0 0 1080 1920" fill="none"><path d="M-20 150 Q540 90 975 142" stroke="var(--kr)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 22"/>
+<g transform="translate(1004 145) rotate(8) scale(2.4) translate(-12 -12)"><path d="M2 12 L22 12 M14 12 L9 4 L11 4 L18 12 L11 20 L9 20 Z M2 12 L4 8 L5 8 L5 16 L4 16 Z" fill="var(--kr)" stroke="var(--kr)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>
+<img class="logo" src="logo-centrado.png">
+<div class="c kick">Tortas de miga para Nochebuena</div>
+<div class="c tit">Último<br>llamado</div>
+<img class="al" style="left:40px" src="sirena.svg">
+<img class="al" style="right:40px" src="sirena.svg">
+<div class="tk"><div class="cut"></div>
+<div class="a"><div class="l">Pedidos hasta el</div><div class="d">martes</div><div class="f">22/12</div></div>
+<div class="b"><div class="l" id="q">Solo quedan</div><div class="n" id="n">3</div><div class="t"><span id="u">cupos</span> para<br>el 24/12</div></div></div>
+<div class="pill">Pedila en el link<svg width="48" height="55" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5V40M5 26L20 41L35 26"/></svg></div>
+<img class="pj2" src="../personaje/personaje-sorprendido.png">
+</div><script>// ?cupos=2 o ?cupos=1 para actualizar los lugares que quedan
+const c=new URLSearchParams(location.search).get('cupos')||'3';document.getElementById('n').textContent=c;
+if(c==='1'){document.getElementById('q').textContent='Solo queda';document.getElementById('u').textContent='cupo'}</script></body></html>
