@@ -13,7 +13,9 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - saludando, alegre, guiño, pensando, sorprendido, enamorado, festivo, viajero y señalando.
 - `piezas/`: lo terminado para publicar.
   - `menu.png`: menú de historia, 1080 × 1920.
-  - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música.
+  - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
+  - `reel-anio-nuevo.mp4`: el mismo reel para la tanda del 31/12, con cierre el 29/12.
+- `instagram/`: foto de perfil, tapas de historias destacadas y las 3 publicaciones fijas.
 - `produccion/`: lo necesario para regenerar las piezas.
 
 ## Orden de los componentes (piezas verticales)
@@ -67,9 +69,18 @@ node render.js 30
 ffmpeg -framerate 30 -i frames/%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart reel.mp4
 ```
 
+- Para la versión de Año Nuevo: `python3 gen_reel.py anio-nuevo`.
 - `gen_reel.py` arma `reel.html`, con escenas, textos y tiempos.
 - `render.js` saca un cuadro por fotograma en `frames/`.
 - ffmpeg arma el video.
+
+### Piezas de Instagram
+
+```sh
+node instagram.js
+```
+
+Genera los PNG de `instagram/`. Los textos y precios se editan en `instagram.html` y tienen que coincidir con `menu.html`.
 
 ### Personaje nuevo
 
