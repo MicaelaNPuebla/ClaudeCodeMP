@@ -3,7 +3,7 @@
 Requiere numpy, opencv-python-headless y Node con Playwright. Todas las medidas van en milímetros."""
 import base64, math, os, subprocess, tempfile
 import cv2, numpy as np
-from objetos import OBJETOS, avion, B, C, K
+from objetos import OBJETOS, avion, planisferio, silueta_avion, B, C, K
 AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(AQUI, '..', '..')
 A3 = (297, 420); MARGEN = 10
 E = 10                      # px por mm para calcular contornos
@@ -185,7 +185,10 @@ def main():
             x += a+hueco
         y += alto+1
     # objetos
-    ob = [{'mochila': f4, 'brujula': f2, 'pasaje': f5, 'carpa': f3, 'anteojos': f6}.get(n) or vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
+    cambios = {'mapa': vectorial('avion', f'<g transform="scale(.32)">{silueta_avion}</g>', 32, 32, 7, False),
+              'globo': vectorial('planisferio', f'<g transform="scale(.32)">{planisferio}</g>', 48, 25.6, 4, False),
+              'mochila': f4, 'brujula': f2, 'pasaje': f5, 'carpa': f3, 'anteojos': f6}
+    ob = [cambios.get(n) or vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
     y += .5
     for f in (ob[0:6], ob[6:12]):
         alto = max(s.alto for s in f); hueco = (AN-sum(s.w for s in f))/5; x = X0
