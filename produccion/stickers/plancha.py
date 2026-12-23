@@ -128,7 +128,7 @@ def miga_del_logo(cx, y, ancho):
     corte = np.where(~llenas[:len(llenas)//2])[0].max()+1      # franja vacía entre "vuelta a la" y MIGA
     i = i[corte:]; return f'<image href="{uri(i)}" x="{cx-ancho/2}" y="{y}" width="{ancho}" height="{ancho*i.shape[0]/i.shape[1]:.2f}"/>'
 def frases():
-    return (frase('vuelta-al-mundo', 54, B, K, [('Dame la mano', 21.8, 5.7, SH, C), ('y vamos a darle', 27.6, 4.3, SH, C), ('la vuelta', 35.4, 7.6, TI, K), ('al mundo', 43, 7.2, TI, K)], arco_avion(27, 14.2, 26, 5, 7)),
+    return (frase('vuelta-al-mundo', 54, B, K, [('Dame la mano', 21.8, 5.7, SH, C), ('y vamos a darle', 27.6, 4.3, SH, C), ('la vuelta', 35.4, 7.6, TI, K), ('al mundo', 43, 7.2, TI, K)], arco_avion(27, 10.6, 22, -4, 7)),
             frase('hoy-brasil', 31, O, C, [('HOY', 8.4, 3.6, BE, C), ('Brasil,', 14.2, 6.1, SH, C), ('MAÑANA', 18.9, 3.6, BE, C), ('el resumen', 23.3, 3.4, SH, C)]),
             frase('de-mendoza', 31, '#9A5A35', C, [('DE', 8, 3.6, BE, C), ('Mendoza', 13.6, 4.9, SH, C), ('al mundo', 19.2, 4.6, TI, C), ('SIN ESCALAS', 24.2, 3.8, BE, C)]),
             frase('viajo-liviano', 31, O, C, [('VIAJO', 8.6, 3.8, BE, C), ('liviano,', 14.2, 5.5, SH, C), ('COMO', 19, 3.8, BE, C), ('pesado', 24.2, 4.7, TI, C)]),
