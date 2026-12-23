@@ -100,7 +100,7 @@ def rulo(t):
 def espiral(t):
     a = math.sqrt(t)*3.6*pi+.5; r = .12+.88*math.sqrt(t); return (r*math.cos(a), r*math.sin(a))
 RUTAS = [('rulo', 'circulo', rulo, 24, 21, -.5, 17),
-         ('arco', 'corazon', lambda t: (t*2-1, .5*(t*2-1)**2-.1*t), 23, 10, -3, 18),
+         ('arco', 'corazon', lambda t: (t*2-1, -.5*(t*2-1)**2-.1*t), 23, 10, -2, 18),   # hacia arriba, como una sonrisa
          ('corazon', 'corazon', lambda t: corazon(t, .03, .82), 24, 22, -.6, 17),
          ('espiral', 'circulo', espiral, 23.5, 23.5, 0, 17),
          ('onda', 'circulo', lambda t: (t*2.5*pi, -1.6*math.sin(t*2.5*pi)), 24, 14, 0, 18),
