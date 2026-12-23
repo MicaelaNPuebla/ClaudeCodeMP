@@ -110,7 +110,7 @@ RUTAS = [('rulo', 'circulo', rulo, 24, 21, -.5, 17),
 def frase(nombre, d, fondo, tinta, lineas, extra=''):
     """Sello redondo de d mm. lineas: (texto, y, tamaño, tipografía, color)."""
     r = d/2; t = ''.join(f'<text x="{r}" y="{y}" text-anchor="middle" font-family="{ff}" font-size="{z}" fill="{co}">{tx}</text>' for tx, y, z, ff, co in lineas)
-    return vectorial(nombre, f'<circle cx="{r}" cy="{r}" r="{r-.1}" fill="{fondo}"/><circle cx="{r}" cy="{r}" r="{r-1.3}" fill="none" stroke="{tinta}" stroke-width=".45"/>{t}{extra}', d, d, 1, fondo == B)
+    return vectorial(nombre, f'<circle cx="{r}" cy="{r}" r="{r-.1}" fill="{fondo}"/><circle cx="{r}" cy="{r}" r="{r-1.3}" fill="none" stroke="{tinta}" stroke-width=".45"/>{t}{extra}', d, d, 1, d > 40)
 SH, TI, BE = 'Shrikhand', 'Titan One', 'Bebas Neue'
 O = '#4E5A3C'
 def arco_avion(cx, y, ancho, sube, av):
@@ -125,7 +125,10 @@ def arco_avion(cx, y, ancho, sube, av):
 def frases():
     return (frase('vuelta-al-mundo', 54, B, K, [('Dame la mano', 21.8, 5.7, SH, C), ('y vamos a darle', 27.6, 4.3, SH, C), ('la vuelta', 35.4, 7.6, TI, K), ('al mundo', 43, 7.2, TI, K)], arco_avion(27, 14.2, 26, 5, 7)),
             frase('hoy-brasil', 31, O, C, [('HOY', 8.4, 3.6, BE, C), ('Brasil,', 14.2, 6.1, SH, C), ('MAÑANA', 18.9, 3.6, BE, C), ('el resumen', 23.3, 3.4, SH, C)]),
-            frase('de-mendoza', 31, '#9A5A35', C, [('DE', 8, 3.6, BE, C), ('Mendoza', 13.6, 4.9, SH, C), ('al mundo', 19.2, 4.6, TI, C), ('SIN ESCALAS', 24.2, 3.8, BE, C)]))
+            frase('de-mendoza', 31, '#9A5A35', C, [('DE', 8, 3.6, BE, C), ('Mendoza', 13.6, 4.9, SH, C), ('al mundo', 19.2, 4.6, TI, C), ('SIN ESCALAS', 24.2, 3.8, BE, C)]),
+            frase('viajo-liviano', 31, O, C, [('VIAJO', 8.6, 3.8, BE, C), ('liviano,', 14.2, 5.5, SH, C), ('COMO', 19, 3.8, BE, C), ('pesado', 24.2, 4.7, TI, C)]),
+            frase('ni-paris-ni-roma', 31, K, B, [('NI PARÍS', 9.2, 4.2, BE, B), ('NI ROMA:', 13.8, 4.2, BE, B), ('pan', 18.7, 5.4, SH, B), ('de miga', 23.6, 4.2, SH, B)]),
+            frase('mas-sellos', 31, B, C, [('MÁS', 8.6, 3.8, BE, K), ('sellos,', 14.2, 5.9, SH, C), ('MENOS', 19, 3.8, BE, K), ('lunes', 24.4, 5.3, SH, C)]))
 
 # ---------- logo ----------
 def logo_transparente():
@@ -159,7 +162,7 @@ def main():
     # personajes y rutas
     P = lambda n, h=52: personaje(os.path.join(REPO, 'personaje', f'personaje-{n}.png'), h)
     R = [ruta(*r) for r in RUTAS]
-    f1, f2, f3 = frases()
+    f1, f2, f3, f4, f5, f6 = frases()
     filas = [[P('saludando'), P('pensando', 54), P('guino', 53), (R[1], R[0])],
              [P('alegre'), (R[2], R[3]), P('sorprendido', 54), P('viajero')],
              [(R[5], R[4]), P('enamorado', 57), P('senalando', 54), f1]]
@@ -177,7 +180,7 @@ def main():
             x += a+hueco
         y += alto+1
     # objetos
-    ob = [{'brujula': f2, 'carpa': f3}.get(n) or vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
+    ob = [{'mochila': f4, 'brujula': f2, 'pasaje': f5, 'carpa': f3, 'anteojos': f6}.get(n) or vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
     y += .5
     for f in (ob[0:6], ob[6:12]):
         alto = max(s.alto for s in f); hueco = (AN-sum(s.w for s in f))/5; x = X0

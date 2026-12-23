@@ -15,7 +15,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - `menu.png`: menú de historia, 1080 × 1920.
   - `estado-menu.png`: menú acomodado para que el texto del estado de WhatsApp no tape los precios.
   - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12, con 3 cupos. `-quedan-2` y `-queda-1` son para cuando se vayan ocupando.
-  - `plancha-stickers-a3.pdf`: plancha A3 para imprimir y cortar a mano, con 12 logos, 8 personajes, 6 rutas en corazones y círculos, 10 objetos de viaje y 3 frases. El PNG es solo la vista previa.
+  - `plancha-stickers-a3.pdf`: plancha A3 para imprimir y cortar a mano, con 12 logos, 8 personajes, 6 rutas en corazones y círculos, 7 objetos de viaje y 6 frases. El PNG es solo la vista previa.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
   - `reel-anio-nuevo.mp4`: el mismo reel para la tanda del 31/12, con cierre el 29/12.
 - `instagram/`: foto de perfil, tapas de historias destacadas y las 3 publicaciones fijas.
