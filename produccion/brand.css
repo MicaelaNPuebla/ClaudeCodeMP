@@ -16,3 +16,9 @@ body{margin:0;background:var(--kr);font-family:"DM Sans",sans-serif;color:var(--
 @font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-latin-400-normal.woff2)}
 @font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-700-normal.woff2);font-weight:700}
+
+/* Logo con frase. Medidas aprobadas el 23/12 en instagram/post-1-presentacion.png: la frase va en una línea, del ancho de MIGA.
+   Para agrandar o achicar el conjunto se cambia solo --marca (ancho del logo). */
+.marca{position:absolute;width:var(--marca,860px)}
+.marca img{display:block;width:100%}
+.marca .frase{position:absolute;left:0;right:0;top:calc(var(--marca,860px)*.4256);text-align:center;white-space:nowrap;font:400 calc(var(--marca,860px)*.04884)/1.25 Shrikhand;color:var(--cr)}

@@ -32,6 +32,15 @@ Aprobado el 22/12 sobre `piezas/menu.png`. Las piezas nuevas siguen este orden, 
 6. Monumentos y personaje viajero apoyados sobre la línea lisa del pie, sin línea de puntos abajo. Los monumentos van juntos al obelisco, con la misma separación entre ellos.
 7. Pie con las medidas y la Vuelta al mundo.
 
+## Medidas fijas (logo, frase y avión)
+
+Aprobadas el 23/12 sobre `instagram/post-1-presentacion.png`. Valen para toda pieza nueva o editada:
+
+- **Orden:** ruta de puntos con el avión, logo, frase, personaje o contenido, y texto del pie.
+- **Logo:** el espacio entre "vuelta a la" y "MIGA" ya viene en `produccion/logo-centrado.png` y en `logos/`. No recortar ni separar las partes a mano.
+- **Frase "Un viaje de sabores en cada porción":** siempre en una línea, del ancho de MIGA y a la misma distancia. Usar la clase `.marca` de `brand.css` y cambiar solo `--marca` (el ancho del logo): la frase y los espacios se ajustan en proporción.
+- **Ícono de la ruta:** siempre `produccion/avion.svg`, de unos 46 px de largo en piezas de 1080 px de ancho, al final de la ruta y orientado con la línea. Ningún otro ícono.
+
 ## Paleta
 
 | Nombre | Hex |

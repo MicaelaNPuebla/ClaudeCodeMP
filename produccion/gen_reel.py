@@ -53,6 +53,7 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 @keyframes slideR{{from{{transform:translateX(120%) rotate(8deg)}}to{{transform:none}}}}
 @keyframes slideL{{from{{transform:translateX(-140%)}}to{{transform:none}}}}
 @keyframes wipe{{from{{clip-path:inset(0 0 0 100%)}}to{{clip-path:inset(0 0 0 0)}}}}
+@keyframes wipeL{{from{{clip-path:inset(-20px 100% -20px -20px)}}to{{clip-path:inset(-20px -20px -20px -20px)}}}}
 @keyframes draw{{from{{stroke-dashoffset:1000;opacity:0}}5%{{opacity:1}}to{{stroke-dashoffset:0;opacity:1}}}}
 @keyframes stamp{{from{{transform:scale(2.6) rotate(-40deg);opacity:0}}to{{transform:rotate(-12deg);opacity:1}}}}
 @keyframes bob{{0%,100%{{transform:translateY(0) rotate(-2deg)}}50%{{transform:translateY(-18px) rotate(2deg)}}}}
@@ -64,12 +65,11 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 </style></head><body>
 <!-- S1 logo -->
 <section style="background:var(--bo)">
-<svg viewBox="0 0 1080 1920" class="full"><path id="r1" d="M-40 420 Q540 180 1120 400" fill="none" stroke="var(--kr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 30" pathLength="1000" style="{a('draw',1.4,.1,'ease-out')}"/></svg>
-<svg class="pjx" width="90" height="90" viewBox="0 0 24 24" style="left:0;top:0;offset-path:path('M-40 420 Q540 180 1120 400');offset-rotate:auto;{a('fly',1.5,.1,'ease-out')}"><path d="M2 12 L22 12 M14 12 L9 4 L11 4 L18 12 L11 20 L9 20 Z M2 12 L4 8 L5 8 L5 16 L4 16 Z" fill="var(--kr)" stroke="var(--kr)" stroke-width="1.5" stroke-linejoin="round"/></svg>
-<div class="c kick" style="top:560px;{a('up',.6,.4)}">{ARRIBA}</div>
-<img src="logo-centrado.png" style="position:absolute;left:60px;width:960px;top:640px;{a('pop',.8,.7)}">
-<div class="c" style="top:1130px;font:400 60px/1.2 Shrikhand;color:var(--cr);padding:0 80px;{a('up',.6,1.4)}">Un viaje de sabores<br>en cada porción</div>
-<img src="../personaje/personaje-saludando.png" style="position:absolute;left:330px;top:1330px;height:440px;{a('rise',.7,1.9)}">
+<svg viewBox="0 0 1080 1920" class="full"><path d="M40 380 Q525 292 956 364" fill="none" stroke="var(--kr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 20" style="{a('wipeL',1.4,.1,'ease-out')}"/></svg>
+<svg class="pjx" width="55" height="55" viewBox="0 0 24 24" style="left:0;top:0;offset-path:path('M40 380 Q540 285 998 372');offset-rotate:auto;{a('fly',1.5,.1,'ease-out')}"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="var(--kr)"/></svg>
+<div class="marca" style="--marca:960px;left:60px;top:500px;{a('pop',.8,.7)}"><img src="logo-centrado.png"><div class="frase" style="{a('up',.6,1.4)}">Un viaje de sabores en cada porción</div></div>
+<div class="c kick" style="top:1010px;{a('up',.6,1.7)}">{ARRIBA}</div>
+<img src="../personaje/personaje-saludando.png" style="position:absolute;left:225px;top:1150px;height:550px;{a('rise',.7,1.9)}">
 </section>
 <!-- S2 transition: boarding -->
 <section style="background:var(--cr);color:var(--bo);{a('wipe',.55,3.3,'cubic-bezier(.7,0,.3,1)')}">
