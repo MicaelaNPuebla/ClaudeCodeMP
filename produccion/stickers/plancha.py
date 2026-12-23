@@ -122,13 +122,18 @@ def arco_avion(cx, y, ancho, sube, av):
         ac += math.dist(a, b)
     (x1, y1), (x2, y2) = pts[-4], pts[-1]
     return o+avion(x2, y2, av, K, math.degrees(math.atan2(y2-y1, x2-x1)))
+def miga_del_logo(cx, y, ancho):
+    """Solo la palabra MIGA del logo, con su textura y la mordida."""
+    i = logo_transparente(); llenas = (i[..., 3] > 80).any(1)
+    corte = np.where(~llenas[:len(llenas)//2])[0].max()+1      # franja vacía entre "vuelta a la" y MIGA
+    i = i[corte:]; return f'<image href="{uri(i)}" x="{cx-ancho/2}" y="{y}" width="{ancho}" height="{ancho*i.shape[0]/i.shape[1]:.2f}"/>'
 def frases():
     return (frase('vuelta-al-mundo', 54, B, K, [('Dame la mano', 21.8, 5.7, SH, C), ('y vamos a darle', 27.6, 4.3, SH, C), ('la vuelta', 35.4, 7.6, TI, K), ('al mundo', 43, 7.2, TI, K)], arco_avion(27, 14.2, 26, 5, 7)),
             frase('hoy-brasil', 31, O, C, [('HOY', 8.4, 3.6, BE, C), ('Brasil,', 14.2, 6.1, SH, C), ('MAÑANA', 18.9, 3.6, BE, C), ('el resumen', 23.3, 3.4, SH, C)]),
             frase('de-mendoza', 31, '#9A5A35', C, [('DE', 8, 3.6, BE, C), ('Mendoza', 13.6, 4.9, SH, C), ('al mundo', 19.2, 4.6, TI, C), ('SIN ESCALAS', 24.2, 3.8, BE, C)]),
             frase('viajo-liviano', 31, O, C, [('VIAJO', 8.6, 3.8, BE, C), ('liviano,', 14.2, 5.5, SH, C), ('COMO', 19, 3.8, BE, C), ('pesado', 24.2, 4.7, TI, C)]),
-            frase('ni-paris-ni-roma', 31, K, B, [('NI PARÍS', 9.2, 4.2, BE, B), ('NI ROMA:', 13.8, 4.2, BE, B), ('pan', 18.7, 5.4, SH, B), ('de miga', 23.6, 4.2, SH, B)]),
-            frase('mas-sellos', 31, B, C, [('MÁS', 8.6, 3.8, BE, K), ('sellos,', 14.2, 5.9, SH, C), ('MENOS', 19, 3.8, BE, K), ('lunes', 24.4, 5.3, SH, C)]))
+            frase('its-miga', 31, B, K, [('IT’S', 9.3, 4.4, BE, C), ('I’m in love', 23, 3.7, SH, C)], miga_del_logo(15.5, 10.7, 22.5)),
+            frase('mas-sellos', 31, B, C, [('MÁS', 8.6, 3.8, BE, K), ('sellos,', 14.2, 5.9, SH, C), ('MENOS', 19, 3.8, BE, K), ('dramas', 24, 4.7, SH, C)]))
 
 # ---------- logo ----------
 def logo_transparente():
