@@ -67,43 +67,65 @@ def personaje(archivo, alto):
     alfa = cv2.resize(i[..., 3], (round(an*E), round(alto*E)), interpolation=cv2.INTER_AREA)
     return Sticker(os.path.basename(archivo), f'<image href="{uri(i)}" width="{an:.2f}" height="{alto}"/>', an, alto, alfa, 14, True)
 
-def vectorial(nombre, arte, w, h, cierre, halo):
+def vectorial(nombre, arte, w, h, cierre, halo, silueta=None):
+    """silueta: dibujo que define el contorno, si no es el arte completo."""
     f = os.path.join(tmp, 'v.png')
-    shot(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}">{arte}</svg>', f, w, h, E)
+    shot(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}">{silueta or arte}</svg>', f, w, h, E)
     return Sticker(nombre, arte, w, h, cv2.imread(f, -1)[..., 3], cierre, halo)
 
 # ---------- rutas: puntos + produccion/avion.svg, con la proporción de instagram/post-1-presentacion.png ----------
-AV = 9.2; U = AV/46                      # avión de 46 px -> 9,2 mm; el resto sigue la misma escala
-def ruta(nombre, f, w, h, forma=''):
-    t = np.linspace(0, 1, 4000); p = np.array([f(x) for x in t], float)
-    p -= p.min(0); p *= min((w-12)/np.ptp(p[:, 0]), (h-8)/np.ptp(p[:, 1])); p += 9
+AV = 7.4; U = AV/46                      # avión de 46 px -> 7,4 mm; el resto sigue la misma escala
+def corazon(t, ini=0., fin=1.):
+    a = pi+2*pi*(ini+t*(fin-ini)); return (16*math.sin(a)**3, -(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a)))
+def ruta(nombre, forma, f, w, h, dy=0, paso=20):
+    """Ruta f(t) de w x h mm dentro de un sticker en forma de 'corazon' o 'circulo'."""
+    c = np.array([22., 22.])
+    if forma == 'circulo': base = f'<circle cx="22" cy="22" r="14.8" fill="{B}"/>'
+    else:
+        z = np.array([corazon(x) for x in np.linspace(0, 1, 200)]); z -= (z.max(0)+z.min(0))/2
+        base = f'<path d="{camino(z*31.5/32+c)}" fill="{B}"/>'
+    p = np.array([f(x) for x in np.linspace(0, 1, 4000)], float); p -= (p.max(0)+p.min(0))/2
+    p = p*min(w/np.ptp(p[:, 0]), h/np.ptp(p[:, 1]))+c+[-1.6, dy]
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
     en = lambda s: np.array([np.interp(s, L, p[:, i]) for i in (0, 1)])
-    paso = 15 if forma else 20   # puntos más juntos en las curvas cerradas
     fin = L[-1]; pts = []
-    for s in np.arange(fin-50*U, 0, -paso*U):
+    for s in np.arange(fin-46*U, -.01, -paso*U):
         if all(np.hypot(*(en(s)-q)) > 11*U for q in pts): pts.append(en(s))   # sin puntos encimados en los cruces
     o = ''.join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{3*U:.2f}" fill="{K}"/>' for x, y in pts)
-    d = en(fin)-en(fin-2.5); q = en(fin)
-    base = ''                            # relleno de la silueta: el dibujo de la ruta o un círculo
-    if forma == 'circulo':
-        c, rad = cv2.minEnclosingCircle(np.float32(np.vstack([p, [q+np.array(n)*AV*.45 for n in ((1, 0), (-1, 0), (0, 1), (0, -1))]])))
-        base = f'<circle cx="{c[0]:.2f}" cy="{c[1]:.2f}" r="{rad:.2f}" fill="{B}"/>'
-    elif forma: base = f'<path d="{camino(p[::20])}" fill="{B}"/>'
-    return vectorial(nombre, base+o+avion(q[0], q[1], AV, K, math.degrees(math.atan2(d[1], d[0]))), w+14, h+18, 7, True)
+    d = en(fin)-en(fin-1.5); q = en(fin)
+    return vectorial(nombre, base+o+avion(q[0], q[1], AV, K, math.degrees(math.atan2(d[1], d[0]))), 44, 44, 1, True, base)
 pi = math.pi
 def rulo(t):
-    a = -1.1+t*(2*pi+2.2); return (.3*a+math.sin(a), -(1-math.cos(a)))
-def corazon(t):
-    a = pi+.25+t*(2*pi-1.35); return (16*math.sin(a)**3, -(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a)))
+    a = -.75+t*(2*pi+1.5); return (.24*a+math.sin(a), -(1-math.cos(a)))
 def espiral(t):
     a = math.sqrt(t)*3.6*pi+.5; r = .12+.88*math.sqrt(t); return (r*math.cos(a), r*math.sin(a))
-RUTAS = [('arco', lambda t: (t*2-1, .42*(t*2-1)**2-.12*t), 62, 23),
-         ('rulo', rulo, 60, 31, 'ruta'),
-         ('onda', lambda t: (t*2.5*pi, -1.15*math.sin(t*2.5*pi)), 62, 24),
-         ('espiral', espiral, 44, 34, 'circulo'),
-         ('corazon', corazon, 44, 34, 'ruta'),
-         ('despegue', lambda t: (t*2.4, -1.0*t**2.6+.12*math.sin(t*2*pi)), 60, 26)]
+RUTAS = [('rulo', 'circulo', rulo, 24, 21, -.5, 17),
+         ('arco', 'corazon', lambda t: (t*2-1, .5*(t*2-1)**2-.1*t), 23, 10, -3, 18),
+         ('corazon', 'corazon', lambda t: corazon(t, .03, .82), 24, 22, -.6, 17),
+         ('espiral', 'circulo', espiral, 23.5, 23.5, 0, 17),
+         ('onda', 'circulo', lambda t: (t*2.5*pi, -1.6*math.sin(t*2.5*pi)), 24, 14, 0, 18),
+         ('despegue', 'corazon', lambda t: (t*2.4, -1.5*t**2.2), 23, 15, -2.5, 18)]
+
+# ---------- frases ----------
+def frase(nombre, d, fondo, tinta, lineas, extra=''):
+    """Sello redondo de d mm. lineas: (texto, y, tamaño, tipografía, color)."""
+    r = d/2; t = ''.join(f'<text x="{r}" y="{y}" text-anchor="middle" font-family="{ff}" font-size="{z}" fill="{co}">{tx}</text>' for tx, y, z, ff, co in lineas)
+    return vectorial(nombre, f'<circle cx="{r}" cy="{r}" r="{r-.1}" fill="{fondo}"/><circle cx="{r}" cy="{r}" r="{r-1.3}" fill="none" stroke="{tinta}" stroke-width=".45"/>{t}{extra}', d, d, 1, fondo == B)
+SH, TI, BE = 'Shrikhand', 'Titan One', 'Bebas Neue'
+O = '#4E5A3C'
+def arco_avion(cx, y, ancho, sube, av):
+    """Línea de puntos en arco con el avión, para acompañar una frase."""
+    u = av/46; pts = [(cx-ancho/2+ancho*k/200, y-sube*(1-(k/100-1)**2)) for k in range(201)]; o = ''; ac = 0
+    fin = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])); prox = 0
+    for a, b in zip(pts, pts[1:]):
+        if ac >= prox and ac < fin-44*u: o += f'<circle cx="{a[0]:.2f}" cy="{a[1]:.2f}" r="{3*u:.2f}" fill="{K}"/>'; prox += 18*u
+        ac += math.dist(a, b)
+    (x1, y1), (x2, y2) = pts[-4], pts[-1]
+    return o+avion(x2, y2, av, K, math.degrees(math.atan2(y2-y1, x2-x1)))
+def frases():
+    return (frase('vuelta-al-mundo', 54, B, K, [('Damos la vuelta', 21.8, 5.1, SH, C), ('al mundo', 29.5, 8.4, TI, K), ('y siempre volvemos', 35.8, 4.0, SH, C), ('a la miga', 43, 6.6, TI, K)], arco_avion(27, 14.2, 26, 5, 7)),
+            frase('hoy-brasil', 31, O, C, [('HOY', 8.4, 3.6, BE, C), ('Brasil,', 14.2, 6.1, SH, C), ('MAÑANA', 18.9, 3.6, BE, C), ('Venezuela', 23.7, 4, SH, C)]),
+            frase('de-mendoza', 31, '#9A5A35', C, [('DE', 8, 3.6, BE, C), ('Mendoza', 13.6, 4.9, SH, C), ('al mundo', 19.2, 4.6, TI, C), ('SIN ESCALAS', 24.2, 3.8, BE, C)]))
 
 # ---------- logo ----------
 def logo_transparente():
@@ -137,23 +159,25 @@ def main():
     # personajes y rutas
     P = lambda n, h=52: personaje(os.path.join(REPO, 'personaje', f'personaje-{n}.png'), h)
     R = [ruta(*r) for r in RUTAS]
-    enam = personaje(os.path.join(AQUI, 'personaje-enamorado-sticker.png'), 54)
-    filas = [[P('saludando'), P('pensando', 54), P('guino', 53), (R[0], R[1])],
+    f1, f2, f3 = frases()
+    filas = [[P('saludando'), P('pensando', 54), P('guino', 53), (R[1], R[0])],
              [P('alegre'), (R[2], R[3]), P('sorprendido', 54), P('viajero')],
-             [(R[4], R[5]), enam, P('senalando', 54), P('festivo', 54)]]
+             [(R[5], R[4]), P('enamorado', 57), P('senalando', 54), f1]]
     y = Y0+FIL*CH+5.2
     for fila in filas:
         cel = [c if isinstance(c, tuple) else (c,) for c in fila]
-        an = [max(s.w for s in c) for c in cel]; alto = max(sum(s.alto for s in c)+(1.2*(len(c)-1)) for c in cel)
+        # las dos rutas de cada fila van en diagonal, una arriba y otra abajo
+        an = [c[0].w if len(c) == 1 else c[0].w+29 for c in cel]
+        alto = max(c[0].alto if len(c) == 1 else c[0].alto+30 for c in cel)
         hueco = (AN-sum(an))/(len(cel)-1); print('fila', round(y, 1), 'alto', round(alto, 1), 'hueco', round(hueco, 2))
         x = X0
         for c, a in zip(cel, an):
-            hv = (alto-sum(s.alto for s in c))/(len(c)-1 if len(c) > 1 else 2); yy = y if len(c) > 1 else y+hv
-            for s in c: sv.append(s.svg(x+(a-s.w)/2, yy)); puestos.append(s); yy += s.alto+hv
+            lugares = [(x, y+(alto-c[0].alto)/2)] if len(c) == 1 else [(x, y), (x+a-c[1].w, y+alto-c[1].alto)]
+            for s, (sx, sy) in zip(c, lugares): sv.append(s.svg(sx, sy)); puestos.append(s)
             x += a+hueco
         y += alto+1
     # objetos
-    ob = [vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
+    ob = [{'brujula': f2, 'carpa': f3}.get(n) or vectorial(n, f'<g transform="scale(.32)">{d}</g>', 32, 32, 4, False) for n, d in OBJETOS.items()]
     y += .5
     for f in (ob[0:6], ob[6:12]):
         alto = max(s.alto for s in f); hueco = (AN-sum(s.w for s in f))/5; x = X0
