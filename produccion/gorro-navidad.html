@@ -1,13 +1,15 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style></head><body><canvas id="c" width="907" height="1129"></canvas><script>
-// Dibuja un gorro navideño sobre personaje-alegre.png. El personaje queda igual; el lienzo suma 330 px arriba para el gorro.
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style></head><body><canvas id="c" width="907" height="989"></canvas><script>
+// Dibuja un gorro navideño sobre personaje-alegre.png. El personaje queda igual; el lienzo suma 190 px arriba para el gorro.
 let s=7;const R=()=>((s=(s*16807)%2147483647)/2147483647),r=(a,b)=>a+R()*(b-a);
-const c=document.getElementById('c'),x=c.getContext('2d'),Y=330;
+const c=document.getElementById('c'),x=c.getContext('2d'),Y=190;
 const im=new Image();im.onload=()=>{
 x.drawImage(im,0,Y);x.translate(0,Y);
+// posición, giro y tamaño del gorro; la escala X negativa hace que el pompón caiga a la izquierda
+x.translate(452,30);x.rotate(-.1);x.scale(-.68,.68);x.translate(-457,-46);
 // sombra del gorro sobre el pan
 x.save();x.globalCompositeOperation='source-atop';x.filter='blur(13px)';x.strokeStyle='rgba(95,50,20,.6)';x.lineWidth=46;x.beginPath();x.moveTo(225,62);x.quadraticCurveTo(445,82,690,38);x.stroke();x.restore();
 // tela
-const tela=new Path2D('M238 34C262 -70 330 -196 440 -238C530 -272 640 -236 700 -160C722 -132 738 -108 748 -84L712 -66C690 -100 668 -116 640 -118C640 -70 655 -30 672 14C540 50 370 62 238 34Z');
+const tela=new Path2D('M238 34C262 -70 330 -196 440 -238C530 -272 640 -236 700 -160C738 -122 760 -66 770 0L730 8C718 -52 684 -106 640 -118C640 -70 655 -30 672 14C540 50 370 62 238 34Z');
 x.save();x.clip(tela);
 let g=x.createLinearGradient(240,0,690,-60);g.addColorStop(0,'#7d0910');g.addColorStop(.2,'#c3131b');g.addColorStop(.42,'#ea2f2f');g.addColorStop(.68,'#c8141c');g.addColorStop(1,'#8a0a12');x.fillStyle=g;x.fillRect(150,-300,700,420);
 const st=(p,col,w,b)=>{x.save();x.filter=`blur(${b}px)`;x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.stroke(new Path2D(p));x.restore()};
@@ -15,7 +17,7 @@ st('M640 -122C600 -128 560 -150 520 -190','rgba(70,0,8,.75)',26,11);
 st('M644 -112C640 -70 650 -30 670 14','rgba(70,0,8,.6)',34,14);
 st('M560 -120C540 -70 545 -20 560 30','rgba(80,0,8,.45)',20,11);
 st('M330 -120C312 -70 306 -20 312 40','rgba(80,0,8,.35)',18,11);
-st('M700 -70C680 -108 655 -122 625 -124','rgba(70,0,8,.6)',18,8);
+st('M732 8C716 -56 682 -110 625 -124','rgba(70,0,8,.6)',18,8);
 st('M390 -165C350 -110 335 -50 350 10','rgba(255,150,130,.42)',30,16);
 st('M450 -215C530 -240 620 -210 690 -140','rgba(255,150,130,.5)',22,12);
 st('M470 -120C450 -70 446 -20 452 20','rgba(255,130,115,.28)',26,14);
@@ -32,7 +34,7 @@ for(const [t,v] of pelos){const [a,b]=banda(t);const an=v<0?-1.57+r(-1.1,1.1):1.
 const luz=247-Math.max(0,v+.05)*58-Math.max(0,-v-.65)*30-Math.abs(t-.42)*26+r(-14,10);
 pelo(a+ex*r(0,8),b+v*33,ex?(ex<0?3.14:0)+r(-1.2,1.2):an,r(9,19),Math.min(255,luz),r(1.2,2.4))}
 // pompón
-const px=736,py=-46,pr=50;x.fillStyle='#d9d1c6';x.beginPath();x.arc(px,py,pr-4,0,7);x.fill();
+const px=752,py=40,pr=50;x.fillStyle='#d9d1c6';x.beginPath();x.arc(px,py,pr-4,0,7);x.fill();
 const pp=[];for(let i=0;i<4200;i++){const a=r(0,6.28),d=Math.sqrt(R());pp.push([a,d])}pp.sort((a,b)=>b[1]-a[1]);
 for(const [a,d] of pp){const ux=Math.cos(a)*d,uy=Math.sin(a)*d,luz=246-Math.max(0,ux*.45+uy*.85+.1)*64+r(-14,10);pelo(px+ux*pr,py+uy*pr,a+r(-.6,.6),r(9,17),Math.min(255,luz),r(1.2,2.4))}
 document.title='ok'};im.src='../personaje/personaje-alegre.png';
