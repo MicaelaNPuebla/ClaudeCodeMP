@@ -1,0 +1,45 @@
+<!DOCTYPE html><!-- Estado de WhatsApp / historia: cierre de pedidos para Año Nuevo. Deja libres los ~250 px de abajo para el texto del estado.
+     ?cupos=2 o ?cupos=1 cambia "Cupos limitados" por los lugares que quedan. --><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><style>
+html,body{margin:0;padding:0;display:block;background:var(--bo)}
+.m{width:1080px;height:1920px;background:var(--bo);position:relative;overflow:hidden;font-family:"DM Sans",sans-serif;color:var(--cr)}
+.m>svg{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.kick{top:498px;font:400 46px "Bebas Neue";letter-spacing:.16em;color:var(--kr)}
+.tit{top:560px;font:400 112px/1 "Titan One";color:var(--cr)}
+.tk{position:absolute;left:70px;right:70px;top:750px;height:360px;background:var(--cr);color:var(--vi);border-radius:34px}
+.tk:before,.tk:after{content:"";position:absolute;left:644px;width:52px;height:52px;border-radius:50%;background:var(--bo)}
+.tk:before{top:-26px}.tk:after{bottom:-26px}
+.cut{position:absolute;left:668px;top:40px;bottom:40px;border-left:5px dashed var(--kr)}
+.l{font:400 40px/1 "Bebas Neue";letter-spacing:.1em;color:var(--ca)}
+.a{position:absolute;left:50px;top:44px}
+.a .d{font:400 78px/1 "Titan One";color:var(--bo);margin-top:12px}
+.a .f{font:400 160px/1 "Titan One";color:var(--bo);margin-top:4px}
+.b{position:absolute;left:696px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.b .l{font-size:37px;letter-spacing:.07em}
+.b .n{font:400 160px/1 "Titan One";color:var(--bo);margin-top:8px}
+.b .big{font:400 45px/1.05 "Titan One";color:var(--bo)}
+.b .t{font:400 44px/1.05 "Bebas Neue";letter-spacing:.06em;color:var(--vi);margin-top:10px}
+.paises{position:absolute;left:70px;top:1172px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.ps{display:flex;align-items:center;gap:14px;font:400 44px/1 "Bebas Neue";letter-spacing:.05em;color:var(--cr)}
+.ps img{width:66px;height:44px;border-radius:5px;box-shadow:3px 3px 0 var(--vi);flex:none}
+.pill{position:absolute;left:70px;top:1420px;height:116px;padding:0 36px;border-radius:62px;background:var(--kr);color:var(--vi);display:flex;align-items:center;gap:22px;font:400 64px/1 "Bebas Neue";letter-spacing:.06em}
+.pj2{position:absolute;right:40px;top:1170px;height:440px}
+</style></head><body><div class="m">
+<svg viewBox="0 0 1080 1920" fill="none"><g transform="translate(0 46)"><path d="M40 70 Q525 -18 956 54" stroke="var(--kr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 20"/>
+<path transform="translate(998 62) rotate(100) scale(2.3) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="var(--kr)"/></g></svg>
+<div class="marca" style="--marca:590px;left:245px;top:170px"><img src="logo-centrado.png"><div class="frase">Un viaje de sabores en cada porción</div></div>
+<div class="c kick">Tortas de miga para Año Nuevo</div>
+<div class="c tit">Brindá con miga</div>
+<div class="tk"><div class="cut"></div>
+<div class="a"><div class="l">Pedidos hasta el</div><div class="d">martes</div><div class="f">29/12</div></div>
+<div class="b" id="b"><div class="big">Cupos<br>limitados</div><div class="t">para el 31/12</div></div></div>
+<div class="paises">
+<div class="ps"><img src="banderas/ar.svg">Argentina</div>
+<div class="ps"><img src="banderas/ve.svg">Venezuela</div>
+<div class="ps"><img src="banderas/us.svg">Estados Unidos</div>
+<div class="ps"><img src="banderas/br.svg">Brasil</div>
+</div>
+<div class="pill">Pedila en el link<svg width="48" height="55" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5V40M5 26L20 41L35 26"/></svg></div>
+<img class="pj2" src="../personaje/personaje-festivo.png">
+</div><script>const c=new URLSearchParams(location.search).get('cupos');
+if(c){document.getElementById('b').innerHTML='<div class="l">'+(c==='1'?'Solo queda':'Solo quedan')+'</div><div class="n">'+(+c)+'</div><div class="t">'+(c==='1'?'cupo':'cupos')+' para<br>el 31/12</div>'}</script></body></html>
