@@ -15,6 +15,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - `menu.png`: menú de historia, 1080 × 1920.
   - `estado-menu.png`: menú acomodado para que el texto del estado de WhatsApp no tape los precios.
   - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12, con 3 cupos. `-quedan-2` y `-queda-1` son para cuando se vayan ocupando.
+  - `pasaportes-a3.pdf`: hoja A3 apaisada con 20 pasaportes de 10 × 5,5 cm para completar a mano. Se separan con cortes rectos.
   - `plancha-stickers-a3.pdf`: plancha A3 para imprimir y cortar a mano, con 12 logos, 8 personajes, 6 rutas en corazones y círculos, 7 objetos de viaje y 6 frases. El PNG es solo la vista previa.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
   - `reel-anio-nuevo.mp4`: reel de 30 s para la tanda del 31/12, con cierre el 29/12. Los nombres de los países van en un color liso que contraste con el fondo, con la bandera flameando a cada lado, sin mástil y a 60 px del nombre (`produccion/banderas/`).
@@ -110,6 +111,14 @@ cd stickers && python3 plancha.py
 ```
 
 Requiere `opencv-python-headless`. Genera `piezas/plancha-stickers-a3.pdf` y `.png`. Los objetos se dibujan en `objetos.py`; los tamaños, las rutas, las frases y el orden están en `plancha.py`. Si dos stickers se pisan, el script avisa con "CHOCA".
+
+### Hoja de pasaportes
+
+```sh
+cd stickers && python3 pasaportes.py
+```
+
+Genera `piezas/pasaportes-a3.pdf` y `.png`. Las filas pares van cabeza abajo a propósito, para que un corte desviado no deje un filo de otro color.
 
 ### Personaje nuevo
 
