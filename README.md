@@ -89,6 +89,7 @@ node render.js 30
 ffmpeg -framerate 30 -i frames/%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart reel.mp4
 ```
 
+- **Para un reel nuevo, partir de una copia de `plantillas/reel-30s/`**, la versión aprobada el 23/12/2026. Su README dice qué textos se cambian y qué queda fijo.
 - Para la versión de Año Nuevo: `python3 gen_reel.py anio-nuevo`.
 - `gen_reel.py` arma `reel.html`, con escenas, textos y tiempos. La duración de cada escena se cambia al principio (`T1`, `D`, `DB`, `DF`).
 - `render.js` saca un cuadro por fotograma en `frames/`.
