@@ -83,8 +83,8 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <svg viewBox="0 0 1080 1920" class="full"><path d="M40 380 Q525 292 956 364" fill="none" stroke="var(--kr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 20" style="{a('wipeL',1.4,.1,'ease-out')}"/></svg>
 <svg class="pjx" width="55" height="55" viewBox="0 0 24 24" style="left:0;top:0;offset-path:path('M40 380 Q540 285 998 372');offset-rotate:auto;{a('fly',1.5,.1,'ease-out')}"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="var(--kr)"/></svg>
 <div class="marca" style="--marca:960px;left:60px;top:455px;{a('pop',.7,.3)}"><img src="logo-centrado.png"><div class="frase" style="{a('up',.5,.8)}">Un viaje de sabores en cada porción</div></div>
-<div class="c kick" style="top:1478px;{a('up',.5,1.6)}">{ARRIBA}</div>
-<img src="../personaje/personaje-saludando.png" style="position:absolute;left:270px;top:965px;height:471px;{a('rise',.7,1.0)}">
+<div class="c kick" style="top:1588px;{a('up',.5,1.6)}">{ARRIBA}</div>
+<img src="../personaje/personaje-saludando.png" style="position:absolute;left:270px;top:1075px;height:471px;{a('rise',.7,1.0)}">
 </section>
 <!-- S2 transition: boarding -->
 <section style="background:var(--cr);color:var(--bo);{a('wipe',.55,T1,'cubic-bezier(.7,0,.3,1)')}">
@@ -96,16 +96,16 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 {scenes}
 <!-- bandeja -->
 <section style="background:var(--cr);color:var(--vi);{a('wipe',.55,tb,'cubic-bezier(.7,0,.3,1)')}">
-<div class="c" style="top:215px;font:400 56px Bebas Neue;letter-spacing:.14em;color:var(--ca);{a('up',.5,tb+.2)}">¿No te decidís? Elegí</div>
-<div class="c" style="top:288px;font:400 112px/1.02 'Titan One';color:var(--bo);{a('pop',.6,tb+.3)}">Vuelta<br>al mundo</div>
-<div class="c" style="top:532px;font:500 44px 'DM Sans';{a('up',.5,tb+.45)}">Combiná países en una misma torta</div>
-<img src="torta-ar.png" style="position:absolute;left:98px;top:628px;width:420px;{a('pop',.5,tb+.5)}">
-<img src="torta-ve.png" style="position:absolute;left:562px;top:628px;width:420px;{a('pop',.5,tb+.6)}">
-<img src="torta-us.png" style="position:absolute;left:98px;top:858px;width:420px;{a('pop',.5,tb+.7)}">
-<img src="torta-br.png" style="position:absolute;left:562px;top:858px;width:420px;{a('pop',.5,tb+.8)}">
-<div class="price" style="top:1146px;{a('up',.6,tb+.7)}">{precios('16.500','32.000','42.500','var(--ca)')}</div>
-<div class="c" style="top:1566px;font:500 31px 'DM Sans';{a('up',.4,tb+1.4)}">Pequeña: hasta 2 países · Mediana y grande: 2 o más</div>
-<img src="../personaje/personaje-senalando.png" style="position:absolute;left:443px;top:1310px;height:234px;{a('rise',.6,tb+.8)}">
+<div class="c" style="top:182px;font:400 56px Bebas Neue;letter-spacing:.14em;color:var(--ca);{a('up',.5,tb+.2)}">¿No te decidís? Elegí</div>
+<div class="c" style="top:250px;font:400 122px/1.02 'Titan One';color:var(--bo);{a('pop',.6,tb+.3)}">Vuelta<br>al mundo</div>
+<div class="c" style="top:510px;font:500 44px 'DM Sans';{a('up',.5,tb+.45)}">Combiná países en una misma torta</div>
+<img src="torta-ar.png" style="position:absolute;left:66px;top:598px;width:470px;{a('pop',.5,tb+.5)}">
+<img src="torta-ve.png" style="position:absolute;left:544px;top:598px;width:470px;{a('pop',.5,tb+.6)}">
+<img src="torta-us.png" style="position:absolute;left:66px;top:854px;width:470px;{a('pop',.5,tb+.7)}">
+<img src="torta-br.png" style="position:absolute;left:544px;top:854px;width:470px;{a('pop',.5,tb+.8)}">
+<div class="price" style="top:1168px;{a('up',.6,tb+.7)}">{precios('16.500','32.000','42.500','var(--ca)')}</div>
+<div class="c" style="top:1642px;font:500 31px 'DM Sans';{a('up',.4,tb+1.4)}">Pequeña: hasta 2 países · Mediana y grande: 2 o más</div>
+<img src="../personaje/personaje-senalando.png" style="position:absolute;left:416px;top:1326px;height:300px;{a('rise',.6,tb+.8)}">
 </section>
 <!-- end -->
 <section style="background:var(--bo);color:var(--cr);{a('wipe',.55,te,'cubic-bezier(.7,0,.3,1)')}">
@@ -113,8 +113,8 @@ section{{position:absolute;inset:0;overflow:hidden;font-family:"DM Sans",sans-se
 <div class="c" style="top:672px;font:400 62px/1.1 'Titan One';{a('up',.6,te+.5)}">Pedidos hasta {CIERRE}</div>
 <div class="c" style="top:762px;font:500 38px/1.35 'DM Sans';padding:0 100px;{a('up',.6,te+.7)}">{ENTREGA}</div>
 <div class="c" style="top:965px;{a('pop',.5,te+1)}"><span style="display:inline-block;font:400 53px 'Bebas Neue';letter-spacing:.1em;color:var(--bo);background:var(--kr);padding:15px 46px 9px;border-radius:999px;{a('pulse',1.6,te+2,'ease-in-out','infinite')}">Pedí la tuya por mensaje</span></div>
-<img src="../personaje/personaje-guino.png" style="position:absolute;left:350px;top:1106px;height:384px;{a('rise',.6,te+1.1)}">
-<div class="c" style="top:1518px;font:400 40px Shrikhand;color:var(--kr);{a('up',.5,te+1.65)}">Cupos limitados</div>
+<img src="../personaje/personaje-guino.png" style="position:absolute;left:350px;top:1151px;height:384px;{a('rise',.6,te+1.1)}">
+<div class="c" style="top:1563px;font:400 40px Shrikhand;color:var(--kr);{a('up',.5,te+1.65)}">Cupos limitados</div>
 </section>
 <script>window.TOTAL={total};</script>
 </body></html>'''
