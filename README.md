@@ -17,7 +17,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - `estado-cierre-nochebuena.png`: recordatorio del cierre de pedidos del 22/12, con 3 cupos. `-quedan-2` y `-queda-1` son para cuando se vayan ocupando.
   - `plancha-stickers-a3.pdf`: plancha A3 para imprimir y cortar a mano, con 12 logos, 8 personajes, 6 rutas en corazones y círculos, 7 objetos de viaje y 6 frases. El PNG es solo la vista previa.
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
-  - `reel-anio-nuevo.mp4`: el mismo reel para la tanda del 31/12, con cierre el 29/12.
+  - `reel-anio-nuevo.mp4`: reel de 30 s para la tanda del 31/12, con cierre el 29/12. Los nombres de los países van en un color liso que contraste con el fondo, con la bandera flameando a cada lado (`produccion/banderas/`).
 - `instagram/`: foto de perfil, tapas de historias destacadas y las 3 publicaciones fijas.
 - `produccion/`: lo necesario para regenerar las piezas.
 
@@ -90,7 +90,7 @@ ffmpeg -framerate 30 -i frames/%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -m
 ```
 
 - Para la versión de Año Nuevo: `python3 gen_reel.py anio-nuevo`.
-- `gen_reel.py` arma `reel.html`, con escenas, textos y tiempos.
+- `gen_reel.py` arma `reel.html`, con escenas, textos y tiempos. La duración de cada escena se cambia al principio (`T1`, `D`, `DB`, `DF`).
 - `render.js` saca un cuadro por fotograma en `frames/`.
 - ffmpeg arma el video.
 
