@@ -1,0 +1,11 @@
+{
+  "recorte": {"arriba": 0.15, "centro_x": 0.5, "centro_y": 0.5},
+  "tramos": [
+    {"desde": "52:20", "hasta": "52:24", "dura": 2},
+    {"desde": "1:00", "hasta": "6:00", "dura": 5},
+    {"desde": "10:00", "hasta": "18:00", "dura": 7},
+    {"desde": "22:00", "hasta": "32:00", "dura": 7, "recorte": {"arriba": 0.25}},
+    {"desde": "38:00", "hasta": "46:00", "dura": 6},
+    {"desde": "52:15", "hasta": "52:24", "dura": 3}
+  ]
+}
