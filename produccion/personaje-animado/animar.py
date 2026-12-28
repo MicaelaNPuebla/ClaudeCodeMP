@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Hace caminar al personaje de la marca usando las ilustraciones aprobadas de ../../personaje/.
 
-  python3 animar.py CLIP salida.webm      clips: mira, aprueba, saluda, sorpresa
+  python3 animar.py CLIP salida.webm      clips: mira, aprueba, saluda, sorpresa, tres,
+                                          viajero, bandera-ar, bandera-ve, bandera-us
   python3 animar.py hoja salida.png       cuadros de todos los clips, para revisar
 
 Cuerpo, cara, mochila, guantes y zapatillas se recortan de los PNG originales; brazos y piernas
 se dibujan en cada cuadro para poder doblarlos. Entra caminando por la derecha y se detiene.
-Salida: 1080 x 460, 30 fps, fondo transparente (VP9 con canal alfa).
+Salida: 1080 x 560, 30 fps, fondo transparente (VP9 con canal alfa).
 """
 import math
 import subprocess
@@ -18,9 +19,9 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 PNG = AQUI.parent.parent / "personaje"
-FPS, ANCHO, ALTO = 30, 1080, 460
-LW, LH = 1240, 1060            # lienzo del muñeco, en píxeles de la ilustración
-OX, OY = 110, 110              # lugar de personaje-saludando.png dentro del lienzo
+FPS, ANCHO, ALTO = 30, 1080, 560
+LW, LH = 1520, 1240            # lienzo del muñeco, en píxeles de la ilustración
+OX, OY = 390, 290              # lugar de personaje-saludando.png dentro del lienzo
 PISO = 868                     # suela, en coordenadas de la ilustración
 ESCALA = 0.47
 CICLO, PASO, APOYO = 0.72, 72, 0.56
@@ -132,9 +133,30 @@ def preparar():
     pulgar *= 1 - poligono(pulgar.shape[:2], [(98, 207), (150, 195), (150, 215), (98, 215)], 0.8)
     abierta = recorte(sal, 815, 60, 1005, 256)
     abierta *= 1 - poligono(abierta.shape[:2], [(28, 178), (60, 186), (92, 194), (92, 196), (0, 196), (0, 170)], 1.0)
+    tres = abierta * (1 - poligono(abierta.shape[:2], [(0, 40), (40, 50), (56, 74), (52, 94), (41, 118), (33, 146), (28, 168), (0, 168)], 1.4))
+    # Puño para el mástil: el mismo guante, con el pulgar acostado sobre los dedos.
+    dedo = pulgar * poligono(pulgar.shape[:2], [(52, 0), (106, 0), (106, 70), (112, 92), (72, 92), (62, 72)], 1.2)
+    puno = np.pad(pulgar * (1 - poligono(pulgar.shape[:2], [(0, 0), (150, 0), (150, 84), (100, 80), (62, 74), (0, 60)], 1.6)),
+                  ((0, 0), (30, 0), (0, 0)))
+    dedo = np.pad(dedo, ((0, 0), (30, 0), (0, 0)))
+    sobre(puno, mover(dedo, giro(120, 92, -80, -4, 6), (puno.shape[1], puno.shape[0])))
+    # Valija y pasaporte de personaje-viajero.png, llevados al tamaño de esta ilustración.
+    via, f = leer("viajero"), 1.073
+    valija = via * poligono(via.shape[:2], [(151, 460), (160, 454), (196, 458), (211, 470), (212, 485), (217, 500), (219, 520),
+                                            (215, 545), (213, 562), (226, 600), (222, 700), (200, 818), (0, 818), (0, 562),
+                                            (124, 560), (127, 530), (127, 510), (139, 489), (150, 477)], 0.8)
+    rosa = (valija[..., 2] > valija[..., 1] * 1.6) & (valija[..., 0] > valija[..., 1] * 1.3) & (valija[..., 3] > 0.5)
+    valija[rosa, :3] = 0.22
+    valija = cv2.resize(valija[440:820, 0:240], None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    pasaporte = via * poligono(via.shape[:2], [(738, 296), (784, 138), (903, 138), (903, 372), (822, 370), (800, 364), (785, 347),
+                                               (778, 326), (784, 309)], 0.8)
+    pasaporte = cv2.resize(pasaporte[135:375, 735:904], None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    # La tapa se aclara un poco: sobre el fondo bordó de la marca casi no se veía.
+    tapa = (pasaporte[..., 2] > pasaporte[..., 1] * 2) & (pasaporte[..., 3] > 0.5)
+    pasaporte[tapa, :3] = np.minimum(pasaporte[tapa, :3] * 1.45, 1)
     sorpresa = leer("sorprendido")
     return dict(mochila=mochila, correa=correa, tira=tira, caras=caras, zapa=zapa, mano=mano,
-                pulgar=pulgar, abierta=abierta, sorpresa=sorpresa)
+                pulgar=pulgar, abierta=abierta, tres=tres, puno=puno, valija=valija, pasaporte=pasaporte, sorpresa=sorpresa)
 
 
 def curva(a, b, c, n=26):
@@ -192,13 +214,61 @@ def pie(fase, k):
     return x * k, y * k, ang * k
 
 
-def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0):
-    """fase: ciclo de caminata; k: cuánto camina; gesto: pulgar o saludo; g: avance del gesto."""
+def bandera(lienzo, tela, x, y, t, grados):
+    """Mástil y tela flameando hacia atrás. (x, y): donde lo agarra la mano."""
+    ancho, alto, arriba, abajo = 390, 260, 470, 150
+    capa = np.zeros((LH, LW, 4), np.float32)
+    # Coordenadas de cada píxel dentro de la tela, con la ola que avanza desde el mástil.
+    yy, xx = np.mgrid[0:LH, 0:LW].astype(np.float32)
+    px, py = x + OX, y + OY - arriba + 14
+    u = (px - xx) / (ancho * 0.95)
+    uu = np.clip(u, 0, 1)
+    fase = 2 * math.pi * (1.25 * uu - 1.5 * t)
+    onda = (26 * np.sin(fase) * uu ** 0.8 + 16 * uu ** 2).astype(np.float32)
+    v = (yy - py - onda) / alto
+    mx = (uu * (tela.shape[1] - 1)).astype(np.float32)
+    im = cv2.remap(tela, mx, (v * (tela.shape[0] - 1)).astype(np.float32), cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    borde = np.clip(np.minimum.reduce([u * ancho, (1 - u) * ancho, v * alto, (1 - v) * alto]) + 0.5, 0, 1)
+    luz = 0.93 + 0.15 * np.cos(fase + 0.5) * np.clip(uu * 3, 0, 1)
+    capa[..., :3] = np.clip(im * luz[..., None], 0, 1) * borde[..., None]
+    capa[..., 3] = borde
+    # Mástil de madera con punta dorada.
+    cx = x + OX
+    for g, col in ((15, (28, 52, 84)), (11, (52, 92, 138)), (4, (96, 140, 184))):
+        c = tuple(v / 255 for v in col) + (1.0,)
+        cv2.line(capa, (round((cx - (15 - g) * 0.12) * 16), round((y + OY - arriba) * 16)),
+                 (round((cx - (15 - g) * 0.12) * 16), round((y + OY + abajo) * 16)), c, g, cv2.LINE_AA, 4)
+    for g, col in ((14, (30, 110, 170)), (10, (60, 170, 225)), (4, (150, 220, 250))):
+        cv2.circle(capa, (round((cx - (14 - g) * 0.3) * 16), round((y + OY - arriba - 8 - (14 - g) * 0.3) * 16)), g * 16,
+                   tuple(v / 255 for v in col) + (1.0,), -1, cv2.LINE_AA, 4)
+    sobre(lienzo, mover(capa, giro(cx, y + OY, grados), (LW, LH)))
+
+
+def estrella(lienzo, x, y, radio, grados):
+    """Estrella dorada con volumen, en coordenadas de la ilustración."""
+    if radio < 1:
+        return
+    capa = np.zeros((LH, LW, 4), np.float32)
+    for f, dx, col in ((1.0, 0, (22, 96, 150)), (0.86, 0, (52, 178, 240)), (0.5, -0.06, (120, 214, 252))):
+        a = np.radians(grados - 90 + 36 * np.arange(10))
+        r = radio * f * np.where(np.arange(10) % 2, 0.5, 1.0)
+        pts = np.stack([x + OX + dx * radio + r * np.cos(a), y + OY + dx * radio + r * np.sin(a)], 1)
+        color = tuple(v / 255 for v in col) + (1.0,)
+        cv2.fillPoly(capa, [np.int32(pts * 16)], color, cv2.LINE_AA, 4)
+        cv2.polylines(capa, [np.int32(pts * 16)], True, color, max(1, round(radio * 0.16 * f)), cv2.LINE_AA, 4)
+    capa[..., :3] = cv2.GaussianBlur(capa[..., :3], (0, 0), 1.0) * capa[..., 3:]
+    sobre(lienzo, capa)
+
+
+def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0, lleva=None):
+    """fase: ciclo de caminata; k: cuánto camina; gesto: pulgar, saludo o tres; g: avance del gesto.
+    lleva: "viajero" (valija y pasaporte) o la tela de una bandera."""
     lienzo = np.zeros((LH, LW, 4), np.float32)
     baja = k * (9 * math.cos(4 * math.pi * (fase - 0.04)))
     respira = (1 - k) * math.sin(2 * math.pi * t / 2.2)
     dy = baja + 3 * respira
     incl = k * (3.0 + 2.2 * math.sin(2 * math.pi * fase)) + (1 - k) * 0.8 * math.sin(2 * math.pi * t / 2.9)
+    con_bandera, viaja = isinstance(lleva, np.ndarray), isinstance(lleva, str)
     if gesto:
         dy -= 16 * math.sin(math.pi * min(g * 1.3, 1))
     sy = 1 - 0.010 * k * math.cos(4 * math.pi * (fase - 0.04)) + 0.006 * respira
@@ -221,14 +291,19 @@ def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0):
     osc = math.sin(2 * math.pi * (fase + 0.22)) * k
     # Brazo de adelante: queda detrás del pan.
     hom, reposo_m = enc(762, 318), enc(842 - 30 * k, 470)
-    if gesto == "saludo":
+    if viaja:
+        va = 4 * osc + 3 * (1 - k) * math.sin(2 * math.pi * t / 1.7)
+        man = enc(840, 377) + np.float32([0, 5 * osc])
+        miembro(lienzo, hom, enc(786, 428), man + np.float32([6, -4]), 44)
+        pieza(lienzo, p["pasaporte"], (64, 231), man, va)
+    elif gesto in ("saludo", "tres"):
         e = suave(g * 2.2)
-        va = 11 * math.sin(2 * math.pi * t * 2.1) * e
+        va = (11 if gesto == "saludo" else 3) * math.sin(2 * math.pi * t * (2.1 if gesto == "saludo" else 0.9)) * e
         man = reposo_m * (1 - e) + enc(868 + va * 1.2, 246) * e
         cod = (hom + man) / 2 + np.float32([22, 34])
         miembro(lienzo, hom, cod, man, 44)
         if e > 0.45:
-            pieza(lienzo, p["abierta"], (62, 178), man, va)
+            pieza(lienzo, p["abierta" if gesto == "saludo" else "tres"], (62, 178), man, va)
         else:
             pieza(lienzo, p["mano"], (62, 20), man, -60 * e)
     else:
@@ -247,7 +322,18 @@ def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0):
 
     # Brazo de atrás: pasa por delante de la mochila y por debajo de la tira.
     hom = enc(276, 352)
-    if gesto == "pulgar":
+    if viaja:
+        # La valija rueda: las ruedas quedan siempre en el piso.
+        man = np.float32([158 + 5 * osc, PISO - 378])
+        miembro(lienzo, hom, (hom + man) / 2 + np.float32([-22, -4]), man + np.float32([4, 12]), 44)
+        pieza(lienzo, p["valija"], (194, 22), man, 0.8 * osc)
+    elif con_bandera:
+        man = enc(150, 404) + np.float32([5 * osc, 0])
+        inc = -5 + 2.5 * osc + 1.2 * (1 - k) * math.sin(2 * math.pi * t / 2.6)
+        miembro(lienzo, hom, (hom + man) / 2 + np.float32([10, 44]), man, 46)
+        bandera(lienzo, lleva, man[0] - 58, man[1] - 40, t, inc)
+        pieza(lienzo, p["puno"], (166, 170), man, inc)
+    elif gesto == "pulgar":
         e = suave(g * 2.2)
         man = enc(186, 500) * (1 - e) + enc(148, 398) * e
         cod = (hom + man) / 2 + np.float32([10, 44])
@@ -262,6 +348,13 @@ def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0):
         miembro(lienzo, hom, cod, man, 46)
         pieza(lienzo, p["mano"], (62, 20), man, -osc * 26 + 8, espejo=True)
     sobre(lienzo, mover(p["tira"], m_l, (LW, LH)))
+    if gesto == "tres":
+        # Tres estrellas sobre la mano: aparecen de a una, con rebote.
+        for i, (x, y) in enumerate(((800, 2), (893, -26), (986, 2))):
+            u = g - 0.55 - 0.22 * i
+            if u > 0:
+                salto = 1 - math.exp(-9 * u) * math.cos(15 * u)
+                estrella(lienzo, x, y + 4 * math.sin(2 * math.pi * (t / 1.8 + i / 3)), 40 * salto, (i - 1) * 8)
     return lienzo
 
 
@@ -277,13 +370,17 @@ def salida(lienzo, x, estira=1.0):
     return (np.clip(np.dstack([rgb, a]), 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
-CLIPS = {"mira": 6.0, "aprueba": 6.0, "saluda": 6.0, "sorpresa": 5.0}
+CLIPS = {"mira": 6.0, "aprueba": 6.0, "saluda": 6.0, "sorpresa": 5.0, "tres": 6.5, "viajero": 6.0,
+         "bandera-ar": 6.5, "bandera-ve": 6.5, "bandera-us": 6.5}
 
 
 def generar(p, clip, solo=None):
     """Camina 2,6 s, frena y actúa. solo: lista de cuadros a dibujar."""
     camina, freno = 2.6, 0.35
     llega = 640
+    lleva = "viajero" if clip == "viajero" else None
+    if clip.startswith("bandera"):
+        lleva = cv2.imread(str(AQUI / f"{clip}.png")).astype(np.float32) / 255
     rec = VEL * ESCALA * (camina + freno / 2)
     for n in range(round(CLIPS[clip] * FPS)):
         if solo is not None and n not in solo:
@@ -305,7 +402,15 @@ def generar(p, clip, solo=None):
             elif clip == "saluda" and q > 0.3:
                 gesto, g = "saludo", q - 0.3
                 cara = "risa" if q > 0.7 else "normal"
-            elif clip == "mira" and q > 2.1:
+            elif clip == "tres" and q > 0.4:
+                gesto, g = "tres", q - 0.4
+                cara = "normal" if q < 0.8 else "guino" if q < 2.3 else "risa"
+            elif clip == "bandera-us" and q > 0.5:
+                gesto, g = "saludo", q - 0.5
+                cara = "risa" if q > 0.9 else "normal"
+            elif clip == "viajero" and q > 0.2:
+                cara = "risa" if q > 0.7 else "normal"
+            elif clip in ("mira", "bandera-ar", "bandera-ve") and q > (1.2 if clip == "bandera-ve" else 2.1):
                 cara = "risa"
         if cara in ("normal", "mira") and any(abs(t - b) < 0.05 for b in (0.9, 2.2, 3.7, 4.6)):
             cara = "risa"
@@ -317,7 +422,7 @@ def generar(p, clip, solo=None):
             tx = 243 - 102 + OX + 1.5 * math.sin(34 * u) * math.exp(-u)
             sobre(lienzo, mover(im, [[1, 0, tx - 1], [0, 1, PISO + OY - 910]], (LW, LH)))
         else:
-            lienzo = cuadro(p, fase, k, t, cara, gesto, g)
+            lienzo = cuadro(p, fase, k, t, cara, gesto, g, lleva)
         yield n, salida(lienzo, x, est)
 
 
