@@ -64,6 +64,73 @@ def recorte(im, x0, y0, x1, y1):
     return im[y0:y1, x0:x1].copy()
 
 
+def mano_tres():
+    """Guante con tres dedos arriba y el pulgar plegado sobre la palma, modelado en volumen.
+
+    Cada parte es una cápsula y se funden entre sí. El pulgar nace del costado de la palma, asoma
+    el nudillo y se pliega hacia adentro: solo la punta queda separada. Medidas de personaje-saludando.png.
+    """
+    sub = 2.0 * MANO
+    ancho, alto = 190, 196
+    yy, xx = np.mgrid[0:round(alto * sub), 0:round(ancho * sub)].astype(np.float32) / sub
+
+    def capsula(p, a, b, ra, rb):
+        a, b = np.float32(a), np.float32(b)
+        d = b - a
+        t = np.clip(((p - a) @ d) / (d @ d), 0, 1)
+        return np.linalg.norm(p - a - t[..., None] * d, axis=-1) - (ra + (rb - ra) * t), t
+
+    def fundir(d1, d2, k):
+        h = np.maximum(k - np.abs(d1 - d2), 0) / k
+        return np.minimum(d1, d2) - h * h * k / 4
+
+    eje = np.float32([0.46, -0.888, 0])
+
+    def distancia(p):
+        d = capsula(p, (80, 126, 0), (104, 118, 0), 29, 27)[0]
+        d = fundir(d, capsula(p, (84, 134, 0), (64, 156, 0), 29, 22)[0], 14)
+        dedos = capsula(p, (80, 100, 2), (95, 29, 4), 13.5, 16)[0]
+        dedos = fundir(dedos, capsula(p, (103, 101, 2), (137, 42, 4), 13.5, 15.5)[0], 3)
+        dedos = fundir(dedos, capsula(p, (118, 115, 0), (162, 80, 2), 13, 14.5)[0], 3)
+        d = fundir(d, dedos, 12)
+        base = capsula(p, (64, 146, 8), (46, 117, 15), 19, 15.5)[0]
+        d = fundir(d, base, 18)
+        punta, t = capsula(p, (46, 117, 15), (92, 112, 35), 15.5, 14)
+        d = fundir(d, punta, 1.5 + 15 * (1 - np.clip(t * 2.2, 0, 1)))
+        # Puño del guante: un disco redondeado alrededor de la muñeca.
+        q = p - np.float32([55, 169, 0])
+        h = q @ eje
+        r = np.linalg.norm(q - h[..., None] * eje, axis=-1)
+        w = np.stack([np.maximum(r - 25, 0), np.maximum(np.abs(h) - 2.5, 0)], -1)
+        return np.minimum(d, np.linalg.norm(w, axis=-1) - 7.5)
+
+    p = np.stack([xx, yy, np.full_like(xx, 75)], -1).reshape(-1, 3)
+    vivos = np.arange(len(p))
+    for _ in range(70):
+        d = distancia(p[vivos])
+        p[vivos, 2] -= d * 0.85
+        vivos = vivos[(d > 0.03) & (p[vivos, 2] > -45)]
+        if not len(vivos):
+            break
+    toca = p[:, 2] > -30
+    q = p[toca]
+    e = 0.6
+    n = np.stack([distancia(q + v) - distancia(q - v) for v in np.eye(3, dtype=np.float32) * e], -1)
+    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-6)
+    luz = np.float32([-0.25, -0.62, 0.74])
+    luz /= np.linalg.norm(luz)
+    # Sombra en los pliegues y donde el pulgar tapa la palma.
+    hueco = sum(np.clip((c - distancia(q + n * c)) / c, 0, 1) * f for c, f in ((4, 0.40), (10, 0.35), (18, 0.25)))
+    tapa = np.min([np.clip(distancia(q + luz * c + n) / (0.22 * c), 0, 1) for c in (4, 8, 13, 19)], axis=0)
+    claro = np.clip(0.42 + 0.58 * (n @ luz), 0, 1) * (1 - 0.62 * hueco) * (0.80 + 0.20 * tapa)
+    borde = np.clip(1 - n[:, 2], 0, 1) ** 3
+    f = np.clip(claro * 1.06 - 0.12 * borde, 0, 1)[:, None]
+    color = np.float32([104, 116, 134]) * (1 - f) + np.float32([247, 250, 253]) * f
+    im = np.zeros((len(p), 4), np.float32)
+    im[toca, :3], im[toca, 3] = np.clip(color / 255, 0, 1), 1
+    return cv2.resize(im.reshape(xx.shape + (4,)), (round(ancho * MANO), round(alto * MANO)), interpolation=cv2.INTER_AREA)
+
+
 def preparar():
     sal, sen, ale, gui = (leer(n) for n in ("saludando", "senalando", "alegre", "guino"))
     h, w = sal.shape[:2]
@@ -133,26 +200,7 @@ def preparar():
     pulgar *= 1 - poligono(pulgar.shape[:2], [(98, 207), (150, 195), (150, 215), (98, 215)], 0.8)
     abierta = recorte(sal, 815, 60, 1005, 256)
     abierta *= 1 - poligono(abierta.shape[:2], [(28, 178), (60, 186), (92, 194), (92, 196), (0, 196), (0, 170)], 1.0)
-    tres = abierta * (1 - poligono(abierta.shape[:2], [(0, 40), (40, 50), (56, 74), (52, 94), (41, 118), (33, 146), (28, 168), (0, 168)], 1.4))
-    # El pulgar va cruzado por delante de la palma, con una sombra suave debajo.
-    # Se dibuja al cuádruple y se achica, con los mismos blancos del guante.
-    alto_t, ancho_t = tres.shape[:2]
-    grande = np.zeros((alto_t * 4, ancho_t * 4, 4), np.float32)
-    eje = curva(np.float32([45, 143]), np.float32([62, 112]), np.float32([112, 116]), 40)
-    for i in range(14):
-        f = i / 13
-        tono = np.float32([186, 192, 200]) * (1 - f) ** 1.5 + np.float32([244, 247, 250]) * (1 - (1 - f) ** 1.5)
-        for j, (x, y) in enumerate(eje - np.float32([2.5, 5.0]) * f):
-            radio = (17 - 2.5 * math.sin(math.pi * j / 39)) * (1 - 0.8 * f)
-            cv2.circle(grande, (round(x * 4), round(y * 4)), round(radio * 4), (*map(float, tono / 255), 1.0), -1)
-    grande[..., :3] = cv2.GaussianBlur(grande[..., :3], (0, 0), 7) / np.maximum(
-        cv2.GaussianBlur(grande[..., 3], (0, 0), 7), 1e-3)[..., None] * grande[..., 3:]
-    cruzado = cv2.resize(grande, (ancho_t, alto_t), interpolation=cv2.INTER_AREA)
-    sombra = cv2.GaussianBlur(mover(cruzado, [[1, 0, 1], [0, 1, 5]], (tres.shape[1], tres.shape[0]))[..., 3], (0, 0), 4)
-    tres[..., :3] *= 1 - 0.42 * sombra[..., None]
-    sobre(tres, cruzado)
-    # Un poco más grande que la otra mano, para que se cuenten los dedos en el celular.
-    tres = cv2.resize(tres, None, fx=MANO, fy=MANO, interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    tres = mano_tres()
     # Puño para el mástil: el mismo guante, con el pulgar acostado sobre los dedos.
     dedo = pulgar * poligono(pulgar.shape[:2], [(52, 0), (106, 0), (106, 70), (112, 92), (72, 92), (62, 72)], 1.2)
     puno = np.pad(pulgar * (1 - poligono(pulgar.shape[:2], [(0, 0), (150, 0), (150, 84), (100, 80), (62, 74), (0, 60)], 1.6)),
