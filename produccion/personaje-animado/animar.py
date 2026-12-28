@@ -68,7 +68,7 @@ def mano_tres():
     """Guante con tres dedos arriba y el pulgar plegado sobre la palma, modelado en volumen.
 
     Cada parte es una cápsula y se funden entre sí. El pulgar nace del costado de la palma, asoma
-    el nudillo y se pliega hacia adentro: solo la punta queda separada. Medidas de personaje-saludando.png.
+    apenas el nudillo y se pliega hacia adentro: solo la punta queda separada. Medidas de personaje-saludando.png.
     """
     sub = 2.0 * MANO
     ancho, alto = 190, 196
@@ -93,9 +93,9 @@ def mano_tres():
         dedos = fundir(dedos, capsula(p, (103, 101, 2), (137, 42, 4), 13.5, 15.5)[0], 3)
         dedos = fundir(dedos, capsula(p, (118, 115, 0), (162, 80, 2), 13, 14.5)[0], 3)
         d = fundir(d, dedos, 12)
-        base = capsula(p, (64, 146, 8), (46, 117, 15), 19, 15.5)[0]
-        d = fundir(d, base, 18)
-        punta, t = capsula(p, (46, 117, 15), (92, 112, 35), 15.5, 14)
+        base = capsula(p, (66, 146, 8), (59, 118, 16), 19, 15.5)[0]
+        d = fundir(d, base, 24)
+        punta, t = capsula(p, (59, 118, 16), (92, 112, 35), 15.5, 14)
         d = fundir(d, punta, 1.5 + 15 * (1 - np.clip(t * 2.2, 0, 1)))
         # Puño del guante: un disco redondeado alrededor de la muñeca.
         q = p - np.float32([55, 169, 0])
