@@ -1,0 +1,58 @@
+{
+  "placa": {
+    "bajada": "Tres países en una sola torta",
+    "accion": "Comencemos esta vuelta al mundo"
+  },
+  "ingredientes": [
+    {
+      "etiqueta": "Punto de partida",
+      "titulo": "Argentina",
+      "bajada": "Zanahoria, huevo, jamón y queso",
+      "sello": "Punto de partida"
+    },
+    {
+      "etiqueta": "Escala",
+      "titulo": "Venezuela",
+      "bajada": "Pollo y palta, estilo reina pepiada",
+      "sello": "Escala"
+    },
+    {
+      "etiqueta": "Destino",
+      "titulo": "Estados Unidos",
+      "bajada": "Pollo BBQ y mucho bacon",
+      "sello": "Destino"
+    }
+  ],
+  "remolino": [
+    "¡Abróchense",
+    "los cinturones!"
+  ],
+  "armado": [
+    [
+      "Argentina"
+    ],
+    [
+      "Venezuela"
+    ],
+    [
+      "Estados",
+      "Unidos"
+    ]
+  ],
+  "decoracion": [
+    "Último toque",
+    "antes de aterrizar"
+  ],
+  "foto_clienta": {
+    "titulo": "Llegó a destino",
+    "pie": "Cliente feliz"
+  },
+  "bandeja_vacia": [
+    "¡Volaron!",
+    "Casi no quedó ni la miga"
+  ],
+  "cierre": {
+    "bajada": "Tortas de miga por encargo en Mendoza",
+    "accion": "Pedí la tuya por el formulario"
+  }
+}

@@ -1,0 +1,24 @@
+# El repo es público: acá no van videos, fotos de clientas ni exportaciones.
+node_modules/
+public/
+salida/
+build/
+out/
+.remotion/
+.hyperframes/
+placa-5-minutos/assets/
+placa-5-minutos/renders/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.webp
+*.jpg
+*.jpeg
+*.heic
+*.zip
+*.log
+.env*
+*.key
+*.pem
+__pycache__/

@@ -20,6 +20,7 @@ El design system completo (paleta, tipografías, componentes e íconos) vive en 
   - `reel.mp4`: reel de 22 s, 1080 × 1920, sin música. Cierra con pedidos hasta el 22/12.
   - `reel-anio-nuevo.mp4`: reel de 30 s para la tanda del 31/12, con cierre el 29/12. Los nombres de los países van en un color liso que contraste con el fondo, con la bandera flameando a cada lado, sin mástil y a 60 px del nombre (`produccion/banderas/`).
 - `instagram/`: foto de perfil, tapas de historias destacadas y las 3 publicaciones fijas.
+- `plantillas/reel-preparacion/`: proyecto del reel "La vuelta al mundo", aprobado el 28/12, con la guía de escenas y estilo. No incluye videos ni fotos.
 - `produccion/`: lo necesario para regenerar las piezas.
 
 ## Orden de los componentes (piezas verticales)
