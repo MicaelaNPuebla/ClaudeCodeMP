@@ -26,7 +26,7 @@ PISO = 868                     # suela, en coordenadas de la ilustración
 ESCALA = 0.47
 CICLO, PASO, APOYO = 0.72, 72, 0.56
 VEL = 2 * PASO / (APOYO * CICLO)   # el cuerpo avanza lo mismo que retrocede el pie apoyado
-FRENA = 0.36
+MANO = 1.3                     # tamaño de la mano que hace el 3
 CUERPO = np.array([(243, 52), (290, 34), (738, 12), (746, 30), (780, 580), (770, 590), (330, 634), (281, 624)])
 
 
@@ -134,6 +134,25 @@ def preparar():
     abierta = recorte(sal, 815, 60, 1005, 256)
     abierta *= 1 - poligono(abierta.shape[:2], [(28, 178), (60, 186), (92, 194), (92, 196), (0, 196), (0, 170)], 1.0)
     tres = abierta * (1 - poligono(abierta.shape[:2], [(0, 40), (40, 50), (56, 74), (52, 94), (41, 118), (33, 146), (28, 168), (0, 168)], 1.4))
+    # El pulgar va cruzado por delante de la palma, con una sombra suave debajo.
+    # Se dibuja al cuádruple y se achica, con los mismos blancos del guante.
+    alto_t, ancho_t = tres.shape[:2]
+    grande = np.zeros((alto_t * 4, ancho_t * 4, 4), np.float32)
+    eje = curva(np.float32([45, 143]), np.float32([62, 112]), np.float32([112, 116]), 40)
+    for i in range(14):
+        f = i / 13
+        tono = np.float32([186, 192, 200]) * (1 - f) ** 1.5 + np.float32([244, 247, 250]) * (1 - (1 - f) ** 1.5)
+        for j, (x, y) in enumerate(eje - np.float32([2.5, 5.0]) * f):
+            radio = (17 - 2.5 * math.sin(math.pi * j / 39)) * (1 - 0.8 * f)
+            cv2.circle(grande, (round(x * 4), round(y * 4)), round(radio * 4), (*map(float, tono / 255), 1.0), -1)
+    grande[..., :3] = cv2.GaussianBlur(grande[..., :3], (0, 0), 7) / np.maximum(
+        cv2.GaussianBlur(grande[..., 3], (0, 0), 7), 1e-3)[..., None] * grande[..., 3:]
+    cruzado = cv2.resize(grande, (ancho_t, alto_t), interpolation=cv2.INTER_AREA)
+    sombra = cv2.GaussianBlur(mover(cruzado, [[1, 0, 1], [0, 1, 5]], (tres.shape[1], tres.shape[0]))[..., 3], (0, 0), 4)
+    tres[..., :3] *= 1 - 0.42 * sombra[..., None]
+    sobre(tres, cruzado)
+    # Un poco más grande que la otra mano, para que se cuenten los dedos en el celular.
+    tres = cv2.resize(tres, None, fx=MANO, fy=MANO, interpolation=cv2.INTER_CUBIC).clip(0, 1)
     # Puño para el mástil: el mismo guante, con el pulgar acostado sobre los dedos.
     dedo = pulgar * poligono(pulgar.shape[:2], [(52, 0), (106, 0), (106, 70), (112, 92), (72, 92), (62, 72)], 1.2)
     puno = np.pad(pulgar * (1 - poligono(pulgar.shape[:2], [(0, 0), (150, 0), (150, 84), (100, 80), (62, 74), (0, 60)], 1.6)),
@@ -303,7 +322,10 @@ def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0, lleva=None):
         cod = (hom + man) / 2 + np.float32([22, 34])
         miembro(lienzo, hom, cod, man, 44)
         if e > 0.45:
-            pieza(lienzo, p["abierta" if gesto == "saludo" else "tres"], (62, 178), man, va)
+            if gesto == "saludo":
+                pieza(lienzo, p["abierta"], (62, 178), man, va)
+            else:
+                pieza(lienzo, p["tres"], (62 * MANO, 178 * MANO), man, va)
         else:
             pieza(lienzo, p["mano"], (62, 20), man, -60 * e)
     else:
@@ -350,7 +372,7 @@ def cuadro(p, fase, k, t, cara="normal", gesto=None, g=0.0, lleva=None):
     sobre(lienzo, mover(p["tira"], m_l, (LW, LH)))
     if gesto == "tres":
         # Tres estrellas sobre la mano: aparecen de a una, con rebote.
-        for i, (x, y) in enumerate(((800, 2), (893, -26), (986, 2))):
+        for i, (x, y) in enumerate(((806, -46), (899, -74), (992, -46))):
             u = g - 0.55 - 0.22 * i
             if u > 0:
                 salto = 1 - math.exp(-9 * u) * math.cos(15 * u)
